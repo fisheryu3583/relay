@@ -7,6 +7,8 @@
 
     #if os(macOS)
         import AppKit
+    #elseif os(iOS)
+        import UIKit
     #endif
 
     @MainActor
@@ -162,7 +164,11 @@
                     #else
                         alert = AlertState(
                             title: String(localized: "Camera Access Denied"),
-                            message: String(localized: "Please enable camera access in Settings to scan QR codes.")
+                            message: String(localized: "Please enable camera access in Settings to scan QR codes."),
+                            primaryButton: .default(String(localized: "Open Settings")) {
+                                openCameraPrivacySettings()
+                            },
+                            secondaryButton: .cancel()
                         )
                     #endif
                 default:
@@ -175,6 +181,12 @@
             private func openCameraPrivacySettings() {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera") {
                     NSWorkspace.shared.open(url)
+                }
+            }
+        #elseif os(iOS)
+            private func openCameraPrivacySettings() {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
                 }
             }
         #endif

@@ -11,6 +11,7 @@
         @Environment(\.selection) private var selection
         @State private var model = M4SubscriptionListViewModel()
         @State private var showImporter = false
+        @State private var qrProfile: Profile?
 
         public init() {}
 
@@ -53,6 +54,11 @@
                     NavigationSheet(title: String(localized: "订阅详情")) {
                         SubscriptionDetailView(profile: profile)
                             .environmentModel(environments)
+                    }
+                }
+                .sheet(item: $qrProfile) { profile in
+                    if let remoteURL = profile.remoteURL, !remoteURL.isEmpty {
+                        SubscriptionQRCodeSheet(profileName: profile.name, remoteURL: remoteURL)
                     }
                 }
                 .alert($model.alert)
@@ -160,6 +166,11 @@
                 .buttonStyle(.plain)
 
                 Menu {
+                    Button {
+                        qrProfile = profile
+                    } label: {
+                        Label("分享 / 二维码", systemImage: "qrcode")
+                    }
                     Button {
                         model.detailProfile = profile
                     } label: {

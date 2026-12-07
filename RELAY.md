@@ -2,8 +2,8 @@
 
 Cairnet is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple).
-This file summarizes the changes in Cairnet `1.0.0 (14)`, whose source baseline
-is commit `422704aa05657499c9dca36a83dc1b8242ef2bbb`. The file name and repository name `relay` are
+This file summarizes the changes in Cairnet `1.0.0 (15)`, whose source baseline
+is commit `91079e15df3edb02a76ee265c9f08995a7a69154`. The file name and repository name `relay` are
 retained from the project's historical name.
 
 ## License
@@ -38,6 +38,10 @@ files and repositories.
   unified the main app plus all five embedded extensions at iOS 16.0. The
   archive/IPA contain Intents, Extension, FileProvider, Share, and Widget
   only.
+- **1.0.0 (15) — subscription QR**: added subscription URL QR sharing
+  (CoreImage, correction level M, white background), copy/system share, a
+  camera scanner on the import page, `cairnet://`/`relay://`/`sing-box://`
+  URL extraction, and camera permission localization.
 
 Detailed change notes are in [`docs/M0.md`](docs/M0.md) through
 [`docs/M4.md`](docs/M4.md). Build and archive instructions are in

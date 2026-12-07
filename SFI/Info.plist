@@ -53,6 +53,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera access is used to scan subscription QR codes. The camera feed is only used to detect the QR code and is not saved.</string>
 	<key>NSApplicationServices</key>
 	<dict>
 		<key>Advertises</key>

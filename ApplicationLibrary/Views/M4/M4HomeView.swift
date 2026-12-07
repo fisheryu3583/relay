@@ -13,6 +13,7 @@
         @State private var model = M4HomeViewModel()
         @State private var selfTest = M4TunnelSelfTestModel()
         @State private var showNodePicker = false
+        @State private var qrProfile: Profile?
         @State private var didAutoStart = false
 
         public init() {}
@@ -31,6 +32,11 @@
                     }
                 }
                 .alert($model.alert)
+                .sheet(item: $qrProfile) { profile in
+                    if let remoteURL = profile.remoteURL, !remoteURL.isEmpty {
+                        SubscriptionQRCodeSheet(profileName: profile.name, remoteURL: remoteURL)
+                    }
+                }
                 .task {
                     await model.reload(environments: environments)
                     #if DEBUG
@@ -159,6 +165,17 @@
                     .buttonStyle(.plain)
                     .disabled(model.isRefreshing || model.selectedProfile == nil)
                     .accessibilityIdentifier("M4RefreshSubscription")
+
+                    Button {
+                        qrProfile = model.selectedProfile
+                    } label: {
+                        Image(systemName: "qrcode")
+                            .font(.system(size: 16, weight: .semibold))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(model.selectedProfile?.remoteURL?.isEmpty != false)
+                    .accessibilityLabel("分享订阅二维码")
+                    .accessibilityIdentifier("M4SubscriptionQRCodeButton")
                 }
 
                 if let metadata = model.metadata {

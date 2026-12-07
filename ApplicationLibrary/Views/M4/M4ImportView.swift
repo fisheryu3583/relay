@@ -9,6 +9,7 @@
     public struct M4ImportView: View {
         @State private var viewModel = M4ImportViewModel()
         @State private var didAutoImport = false
+        @State private var showScanner = false
 
         private let primaryTitle: String
         private let showsHeader: Bool
@@ -44,6 +45,11 @@
                     #endif
                 }
                 .alert($viewModel.alert)
+                .fullScreenCover(isPresented: $showScanner) {
+                    QRScannerView { result in
+                        handleScanResult(result)
+                    }
+                }
             }
         }
 
@@ -88,15 +94,27 @@
                         .stroke(Color.primary.opacity(0.08), lineWidth: 1)
                 )
 
-                Button {
-                    pasteFromClipboard()
-                } label: {
-                    Label("从剪贴板粘贴", systemImage: "doc.on.clipboard")
-                        .font(.subheadline.weight(.medium))
+                HStack(spacing: 20) {
+                    Button {
+                        pasteFromClipboard()
+                    } label: {
+                        Label("从剪贴板粘贴", systemImage: "doc.on.clipboard")
+                            .font(.subheadline.weight(.medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.tint)
+                    .accessibilityIdentifier("M4PasteButton")
+
+                    Button {
+                        showScanner = true
+                    } label: {
+                        Label("扫描二维码", systemImage: "qrcode.viewfinder")
+                            .font(.subheadline.weight(.medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.tint)
+                    .accessibilityIdentifier("M4ScanQRCodeButton")
                 }
-                .buttonStyle(.plain)
-                .foregroundStyle(.tint)
-                .accessibilityIdentifier("M4PasteButton")
 
                 if let errorMessage = viewModel.errorMessage {
                     Text(errorMessage)
@@ -200,6 +218,20 @@
                 return
             }
             viewModel.url = value
+            viewModel.errorMessage = nil
+        }
+
+        private func handleScanResult(_ result: QRScanResult) {
+            showScanner = false
+            guard let payload = result.string else {
+                viewModel.errorMessage = "这个二维码不是订阅链接。请扫描包含 http(s) 订阅地址的二维码。"
+                return
+            }
+            guard let url = SubscriptionQRCode.extractSubscriptionURL(from: payload) else {
+                viewModel.errorMessage = "二维码里没有有效的 http(s) 订阅链接。请换一个二维码，或从剪贴板粘贴。"
+                return
+            }
+            viewModel.url = url
             viewModel.errorMessage = nil
         }
 
