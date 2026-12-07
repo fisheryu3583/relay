@@ -93,7 +93,7 @@ App Store 要求所有 App 有隐私政策 URL，VPN 类审核更严格。
 Relay 是 sing-box 的 GPLv3 衍生作品，分发二进制时必须提供对应源码。
 
 - [x] 对应源码已发布：`https://github.com/fisheryu3583/relay`
-- [x] 源码包含 `LICENSE`、`COPYING`、`ATTRIBUTION.md`、`RELAY.md` 修改说明。
+- [x] 源码包含 `LICENSE`（GPLv3 全文）、`NOTICE`（上游版权声明）、`ATTRIBUTION.md`、`RELAY.md` 修改说明。
 - [ ] Libbox / sing-box 对应源码版本写清楚（`v1.14.8`，commit `b557656`）。
 - [ ] App Store 描述或支持页面提供源码链接。
 - [ ] 确认源码链接在审核期间可访问，不需要登录。

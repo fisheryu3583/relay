@@ -8,9 +8,9 @@ is commit `12e6347`.
 ## License
 
 Relay is distributed under the **GNU General Public License v3.0**. See
-[`LICENSE`](LICENSE) for the upstream notice and [`COPYING`](COPYING) for the
-full license text. Upstream copyright notices remain in their source files and
-repositories.
+[`LICENSE`](LICENSE) for the full license text and [`NOTICE`](NOTICE) for the
+upstream copyright notice. Upstream copyright notices remain in their source
+files and repositories.
 
 ## What Relay adds
 

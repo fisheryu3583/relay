@@ -1,9 +1,9 @@
 # GPLv3 source offer
 
 Relay is distributed under the GNU General Public License v3.0 (GPLv3). The
-upstream notice is in [`LICENSE`](../LICENSE) and the full license text is in
-[`COPYING`](../COPYING). Upstream attribution and the change summary are in
-[`ATTRIBUTION.md`](../ATTRIBUTION.md) and [`RELAY.md`](../RELAY.md).
+full license text is in [`LICENSE`](../LICENSE) and the upstream copyright
+notice is in [`NOTICE`](../NOTICE). Upstream attribution and the change summary
+are in [`ATTRIBUTION.md`](../ATTRIBUTION.md) and [`RELAY.md`](../RELAY.md).
 
 This file describes how the corresponding source is made available to anyone
 who receives a Relay binary (TestFlight, App Store, or a direct IPA).
@@ -33,8 +33,8 @@ by GPLv3. Do not force-push or delete the release history.
 ## What the repository contains
 
 - the app source (Swift, Xcode project, tests in `M0`–`M4`, docs)
-- `LICENSE`
-- `COPYING`
+- `LICENSE` (full GPLv3 text)
+- `NOTICE` (upstream copyright notice)
 - `ATTRIBUTION.md`
 - `RELAY.md`
 - `docs/SourceOffer.md`
