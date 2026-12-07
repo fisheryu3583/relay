@@ -14717,7 +14717,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Failed · %@"
+            "value" : "فشل · %@"
           }
         },
         "de" : {
@@ -14759,7 +14759,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Failed · %@"
+            "value" : "Ошибка · %@"
           }
         },
         "zh-Hans" : {
@@ -14817,7 +14817,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetch Memory Report"
+            "value" : "Obter relatório de memória"
           }
         },
         "ru" : {
@@ -15202,7 +15202,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FileName"
+            "value" : "Nome do arquivo"
           }
         },
         "ru" : {
@@ -15458,7 +15458,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Font"
+            "value" : "Fonte"
           }
         },
         "ru" : {
@@ -16098,7 +16098,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghostty Configuration"
+            "value" : "Configuração do Ghostty"
           }
         },
         "ru" : {
@@ -16354,7 +16354,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Global Route"
+            "value" : "Rota global"
           }
         },
         "ru" : {
@@ -16382,7 +16382,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الذهاب تحطم"
+            "value" : "انهيار Go"
           }
         },
         "de" : {
@@ -16424,7 +16424,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go Crash"
+            "value" : "Сбой Go"
           }
         },
         "zh-Hans" : {
@@ -16447,13 +16447,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جوروتينس"
+            "value" : "Goroutines"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goroutinen"
+            "value" : "Goroutines"
           }
         },
         "es" : {
@@ -16477,7 +16477,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goroutine"
+            "value" : "Goroutines"
           }
         },
         "pt-BR" : {
@@ -16834,7 +16834,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يشنق"
+            "value" : "تعليق"
           }
         },
         "de" : {
@@ -16870,7 +16870,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hang"
+            "value" : "Congelamento"
           }
         },
         "ru" : {
@@ -16898,7 +16898,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شنق (اذهب)"
+            "value" : "تعليق (Go)"
           }
         },
         "de" : {
@@ -16940,7 +16940,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hang (Go)"
+            "value" : "Зависание (Go)"
           }
         },
         "zh-Hans" : {
@@ -16963,7 +16963,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعليق (سويفت)"
+            "value" : "تعليق (Swift)"
           }
         },
         "de" : {
@@ -17005,7 +17005,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hang (Swift)"
+            "value" : "Зависание (Swift)"
           }
         },
         "zh-Hans" : {
@@ -17736,7 +17736,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عاطل"
+            "value" : "خامل"
           }
         },
         "de" : {
@@ -17772,7 +17772,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idle"
+            "value" : "Ocioso"
           }
         },
         "ru" : {
@@ -17800,7 +17800,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الكمون الخمول"
+            "value" : "زمن الاستجابة في الخمول"
           }
         },
         "de" : {
@@ -17836,7 +17836,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idle Latency"
+            "value" : "Latência ociosa"
           }
         },
         "ru" : {
@@ -24091,7 +24091,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تحطم الأصلي"
+            "value" : "انهيار أصلي"
           }
         },
         "de" : {
@@ -24133,7 +24133,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Native Crash"
+            "value" : "Сбой приложения"
           }
         },
         "zh-Hans" : {
@@ -29010,7 +29010,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Power Report"
+            "value" : "Relatório de energia"
           }
         },
         "ru" : {
@@ -32378,7 +32378,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختبار الصاعقة"
+            "value" : "اختبار STUN"
           }
         },
         "de" : {
@@ -32408,13 +32408,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "STUN Test"
+            "value" : "Test STUN"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "STUN Test"
+            "value" : "Teste STUN"
           }
         },
         "ru" : {
@@ -42397,13 +42397,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Used %@"
+            "value" : "المستخدم %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebraucht %@"
+            "value" : "Verwendet %@"
           }
         },
         "es" : {
@@ -42439,7 +42439,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используется %@"
+            "value" : "Использовано %@"
           }
         },
         "zh-Hans" : {
@@ -42462,13 +42462,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Used %@ / %@"
+            "value" : "المستخدم %@ / %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebraucht %@ / %@"
+            "value" : "Verwendet %@ / %@"
           }
         },
         "es" : {
@@ -42504,7 +42504,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используется %@ / %@"
+            "value" : "Использовано %@ / %@"
           }
         },
         "zh-Hans" : {
@@ -44711,7 +44711,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "from %@"
+            "value" : "من %@"
           }
         },
         "de" : {
@@ -45162,7 +45162,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "to %@"
+            "value" : "إلى %@"
           }
         },
         "de" : {

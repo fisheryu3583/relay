@@ -8,7 +8,7 @@
 - 最低系统：主 App 与全部 extension 统一为 iOS 16.0
 - 当前 archive：`build/m4/Cairnet.xcarchive`
 - 当前 App Store IPA：`build/m4/export/appstore/Cairnet.ipa`
-- App Store IPA SHA-256：`1f9b83ed636cf8459ad021ccb1cfe0137625d0607edd886d32fdebbd31cf11bf`
+- App Store IPA SHA-256：`af5fe5e759c84f036ac4aaaab900f083a85bf62517edbb94bdd382947eb24ace`
 
 当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。`1.0.0 (16)` 包含语言切换（11 种语言）和订阅二维码分享/扫码，并保留 ASC 90362/90360 修复；development IPA 已安装/启动到 Duo 和 iPhone 13 Pro Max，`devicectl` 确认 `Cairnet 1.0.0 (16)`（见 `evidence/m4/language-switch/install-both.txt`）。本文只记录交付步骤和命令模板。
 

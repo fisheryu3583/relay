@@ -9,7 +9,7 @@ license text is in [`LICENSE`](LICENSE) and the upstream copyright notice is in
 - App version: `1.0.0 (16)`
 - App Store / TestFlight app record: `Cairnet VPN`
 - Phone home-screen display name: `Cairnet`
-- Source baseline: commit `bbe5e40e2e06f72507dff2fe291af7b912d33a8c`
+- Source baseline: commit `215c29bfe00052651f1d603a335314a5415b8c0c`
 - This repository is the corresponding source for Cairnet `1.0.0 (16)`:
   <https://github.com/fisheryu3583/relay>
 - Build and archive instructions: [`docs/TestFlight.md`](docs/TestFlight.md),

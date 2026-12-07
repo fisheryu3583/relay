@@ -3,7 +3,7 @@
 Cairnet is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple).
 This file summarizes the changes in Cairnet `1.0.0 (16)`, whose source baseline
-is commit `bbe5e40e2e06f72507dff2fe291af7b912d33a8c`. The file name and repository name `relay` are
+is commit `215c29bfe00052651f1d603a335314a5415b8c0c`. The file name and repository name `relay` are
 retained from the project's historical name.
 
 ## License
