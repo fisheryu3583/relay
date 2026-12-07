@@ -6,11 +6,11 @@ built on the **sing-box** core. It is licensed under **GPL-3.0**; the full
 license text is in [`LICENSE`](LICENSE) and the upstream copyright notice is in
 [`NOTICE`](NOTICE).
 
-- App version: `1.0.0 (11)`
+- App version: `1.0.0 (14)`
 - App Store / TestFlight app record: `Cairnet VPN`
 - Phone home-screen display name: `Cairnet`
-- Source baseline: commit `3f1d78568903a8daf8a2499589f44faed6106b5d`
-- This repository is the corresponding source for Cairnet `1.0.0 (11)`:
+- Source baseline: commit `422704aa05657499c9dca36a83dc1b8242ef2bbb`
+- This repository is the corresponding source for Cairnet `1.0.0 (14)`:
   <https://github.com/fisheryu3583/relay>
 - Build and archive instructions: [`docs/TestFlight.md`](docs/TestFlight.md),
   [`docs/M0.md`](docs/M0.md)

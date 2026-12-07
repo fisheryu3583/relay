@@ -3,14 +3,14 @@
 - App Store / TestFlight 名称：`Cairnet VPN`
 - 手机桌面显示名（`CFBundleDisplayName`）：`Cairnet`
 - Bundle ID：`com.fjck375b5k.sfibox`
-- 版本：`1.0.0 (11)`
+- 版本：`1.0.0 (14)`
 - Team：`FJCK375B5K`
-- 最低系统：主 App 声明 iOS 15.0；部分 extension 声明更高（见 3.1）
+- 最低系统：主 App 与全部 extension 统一为 iOS 16.0
 - 当前 archive：`build/m4/Cairnet.xcarchive`
 - 当前 App Store IPA：`build/m4/export/appstore/Cairnet.ipa`
-- App Store IPA SHA-256：`6c6f96931431b586736e9f54c90c59abc578695b3cffb8b40297fbb452cda8d8`
+- App Store IPA SHA-256：`5576f22c7bc83f2057ceea8530e28bc05a2b38249c60d31ea023f002f8e816f0`
 
-当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。development IPA 安装/启动状态见 `evidence/m4/rebrand-cairnet/install-cairnet.txt`。本文只记录交付步骤和命令模板。
+当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。`1.0.0 (14)` 修复了 `1.0.0 (11)` 的 ASC 90362 和中间版本的 ASC 90360；development IPA 已安装/启动到 Duo 和 iPhone 13 Pro Max，`devicectl` 确认 `Cairnet 1.0.0 (14)`（见 `evidence/m4/validation-fix/`）。本文只记录交付步骤和命令模板。
 
 ## 1. 版本与签名确认
 
@@ -29,7 +29,7 @@ codesign -dvvv "$APP"
 
 - `CFBundleDisplayName = Cairnet`（短名，手机桌面显示）
 - `CFBundleShortVersionString = 1.0.0`
-- `CFBundleVersion = 11`
+- `CFBundleVersion = 14`
 - `CFBundleIdentifier = com.fjck375b5k.sfibox`
 - archive 使用开发签名是正常的；导出 App Store IPA 时会重新签成 `Apple Distribution`。
 
@@ -47,7 +47,7 @@ codesign -d --entitlements :- build/m4/export/appstore/Cairnet.ipa
 - `beta-reports-active = true`
 - `get-task-allow = false`
 - `application-identifier = FJCK375B5K.com.fjck375b5k.sfibox`
-- 主 App 与全部 extension 的版本都是 `1.0.0 (11)`
+- 主 App 与全部 extension 的版本都是 `1.0.0 (14)`
 
 ## 2. App Store Connect app record
 
@@ -76,41 +76,63 @@ codesign -d --entitlements :- build/m4/export/appstore/Cairnet.ipa
 
 ## 3. 上传 App Store IPA
 
-### 3.1 上传前必须确认：extension 最低系统版本
+### 3.1 上传前确认：ASC 90362 与最低系统
 
-当前 `1.0.0 (11)` archive 里，主 App 的 `MinimumOSVersion` 是 `15.0`，但：
+`1.0.0 (11)` 的 ASC `--validate-app` 报：
+
+```text
+Invalid Info.plist value: NSExtensionActivationRule in
+PlugIns/ActionExtension.appex is invalid.
+```
+
+原因：`ActionExtension/Info.plist` 声明 `com.apple.ui-services`，却带了
+Share 扩展的 `NSExtensionActivationRule = FALSEPREDICATE`。
+
+中间版本尝试删除整个 `NSExtensionAttributes`，又触发 ASC 90360：这个 key
+本身是 Action extension 必需的。
+
+`1.0.0 (14)` 采用最终方案：把 `ActionExtension` 从主 App 的
+`Embed Foundation Extensions` 和依赖中移除。`ActionExtension` target 仍保留
+在工程里，但不再嵌入 App；它原本的 `FALSEPREDICATE` 就表示永远不显示，实际
+分享入口由 `ShareExtension` 承担。
+
+最终 archive/IPA 只包含 5 个扩展：
+
+1. `IntentsExtension.appex`
+2. `Extension.appex`
+3. `FileProviderExtension.appex`
+4. `ShareExtension.appex`
+5. `WidgetExtension.appex`
+
+`ActionExtension.appex` 不在 App bundle 内；`ShareExtension` 仍正常嵌入。
+`ActionExtension/Info.plist` 保留合法的空 `NSExtensionAttributes`，避免 target
+自身出现 90360，但它不参与 App 分发。
+
+最低系统保持统一：
 
 | Bundle | MinimumOSVersion |
 | --- | --- |
-| 主 App | 15.0 |
-| Extension（Network Extension） | 15.0 |
+| 主 App | 16.0 |
+| Extension（Network Extension） | 16.0 |
 | IntentsExtension | 16.0 |
-| ActionExtension | 16.0 |
 | FileProviderExtension | 16.0 |
 | ShareExtension | 16.0 |
-| WidgetExtension | 18.0 |
+| WidgetExtension | 16.0 |
 
-App Store Connect 在上传校验时可能报 “extension requires a version of iOS
-higher than the value specified for the MinimumOSVersion key in Info.plist of
-the containing app”，从而拒绝这个构建。Xcode 本地 archive/export 不会做这个
-校验，所以本地导出成功不代表能上传。
+Widget 的 `ServiceToggleControl` 是 iOS 18 的 Control Widget，已加
+`@available(iOS 18.0, *)`，只在 iOS 18+ 暴露；Widget target 本身降到 16.0。
+代价是不再支持 iOS 15，保留 iOS 16/17 的主 App 和其他扩展。
 
-处理方式（二选一，需重新 archive/export，IPA hash 会变）：
-
-- **提高主 App 最低系统到 18.0**：最省事，与 Widget 对齐；代价是不再支持
-  iOS 15–17。
-- **把 Widget / 其他 extension 的 deployment target 降到 15.0**：保留 iOS
-  15 支持；但 Widget 代码可能用了 iOS 17/18 API，需要先编译验证。
-
-在改之前先不要上传；如果上传后收到上述错误，按同样方式处理后用新的 Build
-号重传。`1.0.0 (11)` 的 IPA 保持现状，不改 hash。
+本地 Xcode archive/export 不会做 ASC 的 activation-rule 校验；本版本用
+`plutil`、archive/IPA 检查确认 ActionExtension 已无该 key。正式 `altool`
+校验由发布 session 执行。
 
 ### 方式 A：Xcode Organizer（推荐手动操作）
 
 1. Xcode → Window → Organizer → Archives。
-2. 选择 `Cairnet` 的 `1.0.0 (11)` archive（`build/m4/Cairnet.xcarchive`）。
+2. 选择 `Cairnet` 的 `1.0.0 (14)` archive（`build/m4/Cairnet.xcarchive`）。
 3. Distribute App → App Store Connect → Upload。
-4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (11)`。
+4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (14)`。
 5. 保持 `Manage Version and Build Number` 关闭，确认上传符号。
 6. Upload；等待 App Store Connect 处理完成（通常几分钟到几十分钟）。
 
@@ -175,7 +197,7 @@ Apple 的限额可能调整，操作前以 App Store Connect 当前页面为准�
 1. App Store Connect → Apps → Cairnet VPN → TestFlight。
 2. Internal Testing → 新建群组，例如 `Friends`。
 3. 添加团队成员为测试员；确认他们有 App Store Connect 访问权限。
-4. 选择构建 `1.0.0 (11)`，分配給群组。
+4. 选择构建 `1.0.0 (14)`，分配給群组。
 5. 填写 Test Information：
    - Beta App Description：一句话说明 Cairnet 是订阅代理客户端。
    - Feedback Email：你的测试反馈邮箱。
@@ -187,7 +209,7 @@ Apple 的限额可能调整，操作前以 App Store Connect 当前页面为准�
 ### 外部群组
 
 1. TestFlight → External Testing → 新建群组，例如 `Friends External`。
-2. 分配构建 `1.0.0 (11)`。
+2. 分配构建 `1.0.0 (14)`。
 3. 填写 “What to Test”：例如“导入订阅 URL、连接、节点切换、外网自检、诊断导出”。
 4. 填写 Beta App Description、反馈邮箱、隐私政策 URL。
 5. 提交 Beta App Review；通过后添加测试员邮箱或启用 Public Link。
@@ -260,11 +282,13 @@ https://github.com/fisheryu3583/relay
 
 ## 8. 本阶段状态
 
-- [x] `1.0.0 (11)` Release archive 已生成
+- [x] `1.0.0 (14)` Release archive 已生成
 - [x] App Store IPA 已导出并验证签名/版本
 - [x] TestFlight 交付文档、App Store 预检清单已准备
 - [x] GPL 对应源码已发布到 `https://github.com/fisheryu3583/relay`
-- [ ] extension 最低系统版本与主 App 对齐（见 3.1；不对齐可能上传被拒）
+- [x] ASC 90362/90360 修复：ActionExtension 从 App bundle 移除；archive/IPA 只剩 5 个扩展
+- [x] 主 App 与全部 extension 最低系统统一为 iOS 16.0
+- [x] development profile 覆盖 Duo 和 iPhone 13 Pro Max；14 已装到两台设备
 - [x] App Store Connect app record（`Cairnet VPN`，用户已创建）
 - [ ] API Key 或 Xcode 登录上传（用户手动执行）
 - [ ] TestFlight 内部/外部群组配置（用户手动执行）
