@@ -1,24 +1,31 @@
-# Relay
+# Cairnet
 
-Relay is a personal iOS client fork of
+Cairnet is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple),
 built on the **sing-box** core. It is licensed under **GPL-3.0**; the full
 license text is in [`LICENSE`](LICENSE) and the upstream copyright notice is in
 [`NOTICE`](NOTICE).
 
-- App version: `1.0.0 (10)`
-- Source baseline: commit `12e6347`
-- This repository is the corresponding source for Relay `1.0.0 (10)`:
+- App version: `1.0.0 (11)`
+- App Store / TestFlight app record: `Cairnet VPN`
+- Phone home-screen display name: `Cairnet`
+- Source baseline: commit `3f1d78568903a8daf8a2499589f44faed6106b5d`
+- This repository is the corresponding source for Cairnet `1.0.0 (11)`:
   <https://github.com/fisheryu3583/relay>
 - Build and archive instructions: [`docs/TestFlight.md`](docs/TestFlight.md),
   [`docs/M0.md`](docs/M0.md)
 - `Frameworks/Runestone` is a Git submodule; clone with `--recursive` or run
   `git submodule update --init --recursive`
-- Modification overview: [`RELAY.md`](RELAY.md)
+- Modification overview: [`RELAY.md`](RELAY.md) (filename retained from the
+  historical repository name)
 - Upstream attribution: [`ATTRIBUTION.md`](ATTRIBUTION.md), [`NOTICE`](NOTICE)
 - Source offer: [`docs/SourceOffer.md`](docs/SourceOffer.md)
 
-Relay adds a one-URL import and connect flow, subscription/node management,
+The repository name `relay` is historical. The product was renamed from Relay
+to Cairnet in `1.0.0 (11)`; the Bundle ID remains
+`com.fjck375b5k.sfibox`.
+
+Cairnet adds a one-URL import and connect flow, subscription/node management,
 Shadowrocket-style route modes, DNS/TUN handling, an external-network
 self-test, and App Store-facing settings on top of the upstream client. The
 app does not ship subscription URLs, node credentials, or user data; users

@@ -22,7 +22,7 @@ enum M4ErrorText {
             case .empty:
                 return String(localized: "订阅内容为空：请检查链接返回的内容。")
             case .unsupported:
-                return String(localized: "订阅解析失败：请确认链接返回 Base64、Clash 或 Relay 订阅。")
+                return String(localized: "订阅解析失败：请确认链接返回 Base64、Clash 或 Cairnet 订阅。")
             case .invalidURL:
                 return String(localized: "订阅里的节点链接无效：请更换订阅链接。")
             case .invalidBase64:

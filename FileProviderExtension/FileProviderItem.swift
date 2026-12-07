@@ -44,7 +44,7 @@ class FileProviderItem: NSObject, NSFileProviderItem {
 
     var filename: String {
         if isRoot {
-            return "Relay"
+            return "Cairnet"
         }
         return url.lastPathComponent
     }

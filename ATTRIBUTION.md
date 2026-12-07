@@ -1,6 +1,6 @@
 # Attribution and GPLv3 notice
 
-Relay is a modified GPLv3 derivative of **sing-box-for-apple** and uses the
+Cairnet is a modified GPLv3 derivative of **sing-box-for-apple** and uses the
 **sing-box** core through Libbox.
 
 ## Upstream projects
@@ -19,13 +19,13 @@ Relay is a modified GPLv3 derivative of **sing-box-for-apple** and uses the
   - Submodule commit: `baeb3cb`
   - License: see the Runestone repository and the bundled license notices
 
-The full GPLv3 text is in [`LICENSE`](LICENSE) and the upstream copyright
-notice is in [`NOTICE`](NOTICE). Copyright notices of the upstream projects
-remain in their source files and repositories.
+The full GPLv3 text is in [`LICENSE`](LICENSE); the upstream copyright notice
+is in `NOTICE`. Copyright notices of the upstream projects remain in their
+source files and repositories.
 
 ## Modifications in this fork
 
-This fork adds the Relay product layer on top of the upstream client:
+This fork adds the Cairnet product layer on top of the upstream client:
 
 - **M0**: restored a buildable/signable iOS target set, trimmed unavailable
   entitlements (iCloud, multicast, etc.), and documented the development and
@@ -40,6 +40,9 @@ This fork adds the Relay product layer on top of the upstream client:
   TUN inbound with `auto_route`; home external-network self-test with
   domain/IP/exit-IP probes; diagnostic log export; node-selection and
   subscription refresh fixes.
+- **1.0.0 (11)**: rebranded the app from Relay to Cairnet (display name, UI
+  copy, widget/share/file-provider names, service identifiers, user agent,
+  and About text). Bundle ID remains `com.fjck375b5k.sfibox`.
 
 Detailed change notes are in `docs/M0.md` through `docs/M4.md`.
 

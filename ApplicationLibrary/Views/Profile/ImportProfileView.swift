@@ -25,11 +25,11 @@
                         Section {
                             EmptyView()
                         } footer: {
-                            Text("To import configurations from your iPhone or iPad, make sure Relay is the **same version** on both devices and **VPN is disabled**.")
+                            Text("To import configurations from your iPhone or iPad, make sure Cairnet is the **same version** on both devices and **VPN is disabled**.")
                         }
 
                         DevicePicker(
-                            .applicationService(name: "Relay:profile")
+                            .applicationService(name: "Cairnet:profile")
                         ) { endpoint in
                             viewModel.selected = true
                             Task {

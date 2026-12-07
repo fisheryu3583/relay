@@ -14718,12 +14718,12 @@
         }
       }
     },
-    "Relay is a GPLv3 derivative of sing-box. Upstream source and documentation are linked above." : {
+    "Cairnet is a GPLv3 derivative of sing-box. Upstream source and documentation are linked above." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Relay 基于 sing-box（GPLv3）。上游源码和文档见上方链接。"
+            "value" : "Cairnet 基于 sing-box（GPLv3）。上游源码和文档见上方链接。"
           }
         }
       }
@@ -14758,32 +14758,32 @@
         }
       }
     },
-    "Toggle Relay" : {
+    "Toggle Cairnet" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "切换 Relay"
+            "value" : "切换 Cairnet"
           }
         }
       }
     },
-    "Start or stop Relay service." : {
+    "Start or stop Cairnet service." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启动或停止 Relay 服务。"
+            "value" : "启动或停止 Cairnet 服务。"
           }
         }
       }
     },
-    "Open Relay" : {
+    "Open Cairnet" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Relay"
+            "value" : "打开 Cairnet"
           }
         }
       }

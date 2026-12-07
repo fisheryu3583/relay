@@ -63,7 +63,7 @@ public struct EditProfileView: View {
             } footer: {
                 if profile.type == .icloud {
                     let fileName = profile.path.isEmpty ? String(localized: "FileName") : profile.path
-                    Text("File will be located at iCloud Drive/Relay/\(fileName)")
+                    Text("File will be located at iCloud Drive/Cairnet/\(fileName)")
                 }
             }
             if profile.type == .remote {

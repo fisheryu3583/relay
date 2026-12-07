@@ -1,7 +1,7 @@
-Relay
-Copyright (C) 2026 Relay contributors
+Cairnet
+Copyright (C) 2026 Cairnet contributors
 
-Relay is a modified version of sing-box-for-apple and includes the sing-box
+Cairnet is a modified version of sing-box-for-apple and includes the sing-box
 core through Libbox.
 
 Upstream projects:
@@ -39,8 +39,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-The full GPLv3 text is in LICENSE. Attribution and a summary of Relay changes
+The full GPLv3 text is in LICENSE. Attribution and a summary of Cairnet changes
 are in ATTRIBUTION.md and RELAY.md.
 
-Corresponding source for Relay 1.0.0 (10):
+The repository name `relay` is historical. The product was renamed from Relay
+to Cairnet in version 1.0.0 (11).
+
+Corresponding source for Cairnet 1.0.0 (11):
 https://github.com/fisheryu3583/relay

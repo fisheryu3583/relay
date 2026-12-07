@@ -1,8 +1,9 @@
-# Relay App Store 预检清单
+# Cairnet App Store 预检清单
 
-- App：`Relay`
+- App Store / TestFlight 名称：`Cairnet VPN`
+- 手机桌面显示名（`CFBundleDisplayName`）：`Cairnet`
 - Bundle ID：`com.fjck375b5k.sfibox`
-- 当前版本：`1.0.0 (10)`
+- 当前版本：`1.0.0 (11)`
 - Team：`FJCK375B5K`
 - 本文用途：TestFlight 之后的 App Store 正式提交预检。**不阻塞当前 TestFlight**。
 
@@ -15,7 +16,7 @@ Apple App Review Guideline **5.4 VPN Apps** 要求：
 
 - VPN App 必须由**组织（公司/法人）账号**提交，不能由个人账号提交。
 - 组织账号必须有合法的法人名称和 **D-U-N-S Number**。
-- App 必须使用 `NEVPNManager` 或 `NEPacketTunnelProvider`（Relay 使用
+- App 必须使用 `NEVPNManager` 或 `NEPacketTunnelProvider`（Cairnet 使用
   Network Extension，满足）。
 - 不得向用户出售、使用或向第三方披露通过 VPN 获得的数据。
 - 必须提供隐私政策链接。
@@ -41,7 +42,7 @@ App Store 要求所有 App 有隐私政策 URL，VPN 类审核更严格。
 
 - [ ] 准备公开可访问的隐私政策页面（HTTPS）。
 - [ ] 隐私政策要写清楚：
-  - Relay 收集哪些数据：订阅 URL、节点配置、诊断日志、设备型号/系统版本。
+  - Cairnet 收集哪些数据：订阅 URL、节点配置、诊断日志、设备型号/系统版本。
   - 数据存在哪里：默认只存在本机 App Group；不上传到开发者服务器。
   - 是否共享给第三方：不共享；订阅提供方由用户自行配置。
   - 诊断日志如何导出/删除。
@@ -49,7 +50,7 @@ App Store 要求所有 App 有隐私政策 URL，VPN 类审核更严格。
 - [ ] App Store Connect 的 Privacy Policy URL 与 TestFlight 测试信息保持一致。
 - [ ] App 内如有“关于/隐私”入口，链接到同一页面。
 
-注意：Relay 不运营订阅服务，也不代理用户流量到自己的服务器；隐私政策要
+注意：Cairnet 不运营订阅服务，也不代理用户流量到自己的服务器；隐私政策要
 如实描述“用户自备订阅/节点”，不要写成“我们不记录任何数据”这类无法验证的
 绝对表述。
 
@@ -64,8 +65,9 @@ App Store 要求所有 App 有隐私政策 URL，VPN 类审核更严格。
 
 ## 4. App Store 素材
 
-- [ ] App 名称：`Relay`（全局唯一）；备选 `Relay VPN`、`Relay Proxy`、
-  `Relay - Proxy Client`。
+- [x] App Store Connect app record 名称：`Cairnet VPN`（已创建）
+- [x] 手机桌面显示名：`Cairnet`（`CFBundleDisplayName`，短名）
+- [ ] 名称冲突时备选：`Cairnet Proxy`、`Cairnet - Proxy Client`。
 - [ ] 副标题：例如“订阅代理客户端”。
 - [ ] 描述：说明是用户自备订阅的代理客户端，不提供订阅、不内置节点。
 - [ ] 关键词：proxy、VPN、subscription、sing-box、network tool。
@@ -90,14 +92,14 @@ App Store 要求所有 App 有隐私政策 URL，VPN 类审核更严格。
 
 ## 6. GPLv3 与源码
 
-Relay 是 sing-box 的 GPLv3 衍生作品，分发二进制时必须提供对应源码。
+Cairnet 是 sing-box 的 GPLv3 衍生作品，分发二进制时必须提供对应源码。
 
 - [x] 对应源码已发布：`https://github.com/fisheryu3583/relay`
 - [x] 源码包含 `LICENSE`（GPLv3 全文）、`NOTICE`（上游版权声明）、`ATTRIBUTION.md`、`RELAY.md` 修改说明。
 - [ ] Libbox / sing-box 对应源码版本写清楚（`v1.14.8`，commit `b557656`）。
 - [ ] App Store 描述或支持页面提供源码链接。
 - [ ] 确认源码链接在审核期间可访问，不需要登录。
-- [ ] 不要只用上游仓库链接冒充 Relay 源码。
+- [ ] 不要只用上游仓库链接冒充 Cairnet 源码。
 
 ## 7. 审核风险点
 
@@ -124,7 +126,7 @@ Relay 是 sing-box 的 GPLv3 衍生作品，分发二进制时必须提供对应
 
 ```bash
 # 版本与 bundle
-APP=build/m4/Relay.xcarchive/Products/Applications/sing-box.app
+APP=build/m4/Cairnet.xcarchive/Products/Applications/sing-box.app
 /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
@@ -135,14 +137,14 @@ find "$APP/PlugIns" "$APP/Extensions" -maxdepth 1 -name '*.appex' -print | while
 done
 
 # 签名与 entitlement
-codesign -dvvv build/m4/export/appstore/Relay.ipa
-codesign -d --entitlements :- build/m4/export/appstore/Relay.ipa
+codesign -dvvv build/m4/export/appstore/Cairnet.ipa
+codesign -d --entitlements :- build/m4/export/appstore/Cairnet.ipa
 
 # 出口合规
 /usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$APP/Info.plist"
 
 # IPA hash
-shasum -a 256 build/m4/export/appstore/Relay.ipa
+shasum -a 256 build/m4/export/appstore/Cairnet.ipa
 ```
 
 ## 9. 当前结论

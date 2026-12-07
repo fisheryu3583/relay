@@ -216,7 +216,7 @@ public struct SettingView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("Relay is a GPLv3 derivative of sing-box. Upstream source and documentation are linked above.")
+                    Text("Cairnet is a GPLv3 derivative of sing-box. Upstream source and documentation are linked above.")
                 }
             #endif
         }

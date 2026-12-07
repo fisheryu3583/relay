@@ -1,22 +1,23 @@
-# Relay TestFlight 交付说明
+# Cairnet TestFlight 交付说明
 
-- App：`Relay`
+- App Store / TestFlight 名称：`Cairnet VPN`
+- 手机桌面显示名（`CFBundleDisplayName`）：`Cairnet`
 - Bundle ID：`com.fjck375b5k.sfibox`
-- 版本：`1.0.0 (10)`
+- 版本：`1.0.0 (11)`
 - Team：`FJCK375B5K`
 - 最低系统：主 App 声明 iOS 15.0；部分 extension 声明更高（见 3.1）
-- 当前 archive：`build/m4/Relay.xcarchive`
-- 当前 App Store IPA：`build/m4/export/appstore/Relay.ipa`
-- App Store IPA SHA-256：`91638f868e8aa6a8e44246bd389b5714c8df355adb1854c5b04979df95eb8774`
+- 当前 archive：`build/m4/Cairnet.xcarchive`
+- 当前 App Store IPA：`build/m4/export/appstore/Cairnet.ipa`
+- App Store IPA SHA-256：`6c6f96931431b586736e9f54c90c59abc578695b3cffb8b40297fbb452cda8d8`
 
-当前状态：archive 和 App Store IPA 已生成并签名；**尚未创建 app record，尚未上传，未执行任何设备操作**。本文只记录交付步骤和命令模板。
+当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。development IPA 安装/启动状态见 `evidence/m4/rebrand-cairnet/install-cairnet.txt`。本文只记录交付步骤和命令模板。
 
 ## 1. 版本与签名确认
 
 Archive 内的 app：
 
 ```bash
-APP=build/m4/Relay.xcarchive/Products/Applications/sing-box.app
+APP=build/m4/Cairnet.xcarchive/Products/Applications/sing-box.app
 /usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
@@ -26,27 +27,27 @@ codesign -dvvv "$APP"
 
 预期：
 
-- `CFBundleDisplayName = Relay`
+- `CFBundleDisplayName = Cairnet`（短名，手机桌面显示）
 - `CFBundleShortVersionString = 1.0.0`
-- `CFBundleVersion = 10`
+- `CFBundleVersion = 11`
 - `CFBundleIdentifier = com.fjck375b5k.sfibox`
 - archive 使用开发签名是正常的；导出 App Store IPA 时会重新签成 `Apple Distribution`。
 
 App Store IPA：
 
 ```bash
-shasum -a 256 build/m4/export/appstore/Relay.ipa
-codesign -dvv build/m4/export/appstore/Relay.ipa
-codesign -d --entitlements :- build/m4/export/appstore/Relay.ipa
+shasum -a 256 build/m4/export/appstore/Cairnet.ipa
+codesign -dvv build/m4/export/appstore/Cairnet.ipa
+codesign -d --entitlements :- build/m4/export/appstore/Cairnet.ipa
 ```
 
 预期：
 
-- 签名：`Apple Distribution: <Your Name> (FJCK375B5K)`
+- 签名：`Apple Distribution: Zhuangxie Yu (FJCK375B5K)`
 - `beta-reports-active = true`
 - `get-task-allow = false`
 - `application-identifier = FJCK375B5K.com.fjck375b5k.sfibox`
-- 主 App 与全部 extension 的版本都是 `1.0.0 (10)`
+- 主 App 与全部 extension 的版本都是 `1.0.0 (11)`
 
 ## 2. App Store Connect app record
 
@@ -57,10 +58,10 @@ codesign -d --entitlements :- build/m4/export/appstore/Relay.ipa
 | 字段 | 值 |
 | --- | --- |
 | Platform | iOS |
-| Name | `Relay`；如果被占用，备选 `Relay VPN`、`Relay Proxy`、`Relay 订阅`、`Relay - Proxy Client` |
+| Name | `Cairnet VPN`（App Store Connect 的 app record 名称，已创建） |
 | Primary Language | 简体中文（或 English） |
 | Bundle ID | `com.fjck375b5k.sfibox`（必须完全一致） |
-| SKU | 任意唯一值，例如 `relay-ios-001`；不可见，不可重复 |
+| SKU | 任意唯一值，例如 `cairnet-ios-001`；不可见，不可重复 |
 | Category | Utilities（主），Productivity（可选副） |
 | Price | Free |
 | Availability | 按你的测试地区选择 |
@@ -69,6 +70,7 @@ codesign -d --entitlements :- build/m4/export/appstore/Relay.ipa
 注意：
 
 - App Store 名称全局唯一；Bundle ID 不能改，否则 archive/IPA 和 provisioning profile 都要重做。
+- App Store Connect 的 app record 名称是 `Cairnet VPN`；手机桌面显示名是 `CFBundleDisplayName = Cairnet`。两者不是同一个字段，不要写成两边都叫 `Cairnet VPN`。
 - app record 创建后，Xcode 上传时才能按 Bundle ID 找到目标 App。
 - TestFlight 可以先使用个人开发者账号；正式 App Store 的 VPN 类 App 有 5.4 组织账号要求，见 `docs/AppStore.md`。不要因为 TestFlight 能上传就假设 App Store 一定能过。
 
@@ -76,7 +78,7 @@ codesign -d --entitlements :- build/m4/export/appstore/Relay.ipa
 
 ### 3.1 上传前必须确认：extension 最低系统版本
 
-当前 `1.0.0 (10)` archive 里，主 App 的 `MinimumOSVersion` 是 `15.0`，但：
+当前 `1.0.0 (11)` archive 里，主 App 的 `MinimumOSVersion` 是 `15.0`，但：
 
 | Bundle | MinimumOSVersion |
 | --- | --- |
@@ -101,14 +103,14 @@ the containing app”，从而拒绝这个构建。Xcode 本地 archive/export �
   15 支持；但 Widget 代码可能用了 iOS 17/18 API，需要先编译验证。
 
 在改之前先不要上传；如果上传后收到上述错误，按同样方式处理后用新的 Build
-号重传。`1.0.0 (10)` 的 IPA 保持现状，不改 hash。
+号重传。`1.0.0 (11)` 的 IPA 保持现状，不改 hash。
 
 ### 方式 A：Xcode Organizer（推荐手动操作）
 
 1. Xcode → Window → Organizer → Archives。
-2. 选择 `Relay` 的 `1.0.0 (10)` archive（`build/m4/Relay.xcarchive`）。
+2. 选择 `Cairnet` 的 `1.0.0 (11)` archive（`build/m4/Cairnet.xcarchive`）。
 3. Distribute App → App Store Connect → Upload。
-4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (10)`。
+4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (11)`。
 5. 保持 `Manage Version and Build Number` 关闭，确认上传符号。
 6. Upload；等待 App Store Connect 处理完成（通常几分钟到几十分钟）。
 
@@ -126,7 +128,7 @@ the containing app”，从而拒绝这个构建。Xcode 本地 archive/export �
 ```bash
 export ASC_KEY_ID="<KEY_ID>"
 export ASC_ISSUER_ID="<ISSUER_ID>"
-export IPA="build/m4/export/appstore/Relay.ipa"
+export IPA="build/m4/export/appstore/Cairnet.ipa"
 
 xcrun altool --validate-app \
   --type ios \
@@ -141,7 +143,7 @@ xcrun altool --upload-app \
   --apiIssuer "$ASC_ISSUER_ID"
 ```
 
-如果 Xcode 27 的 `altool` 不可用或被弃用，使用 Transporter App：打开 → 添加 `Relay.ipa` → Deliver。Xcode Organizer 仍然是最直接的方式。
+如果 Xcode 27 的 `altool` 不可用或被弃用，使用 Transporter App：打开 → 添加 `Cairnet.ipa` → Deliver。Xcode Organizer 仍然是最直接的方式。
 
 上传成功后，在 App Store Connect → TestFlight 等待构建状态从 Processing 变为 Ready to Submit / Ready to Test。首次处理可能要求填写出口合规信息。
 
@@ -170,26 +172,26 @@ Apple 的限额可能调整，操作前以 App Store Connect 当前页面为准�
 
 ### 内部群组
 
-1. App Store Connect → Apps → Relay → TestFlight。
+1. App Store Connect → Apps → Cairnet VPN → TestFlight。
 2. Internal Testing → 新建群组，例如 `Friends`。
 3. 添加团队成员为测试员；确认他们有 App Store Connect 访问权限。
-4. 选择构建 `1.0.0 (10)`，分配給群组。
+4. 选择构建 `1.0.0 (11)`，分配給群组。
 5. 填写 Test Information：
-   - Beta App Description：一句话说明 Relay 是订阅代理客户端。
+   - Beta App Description：一句话说明 Cairnet 是订阅代理客户端。
    - Feedback Email：你的测试反馈邮箱。
    - Contact Information：联系人姓名/邮箱。
    - Privacy Policy URL：正式隐私政策地址（外部测试必填）。
    - Marketing URL：可选。
-6. 保存后，测试员会收到 TestFlight 邀请；在 TestFlight App 中接受并安装 Relay。
+6. 保存后，测试员会收到 TestFlight 邀请；在 TestFlight App 中接受并安装 Cairnet。
 
 ### 外部群组
 
 1. TestFlight → External Testing → 新建群组，例如 `Friends External`。
-2. 分配构建 `1.0.0 (10)`。
+2. 分配构建 `1.0.0 (11)`。
 3. 填写 “What to Test”：例如“导入订阅 URL、连接、节点切换、外网自检、诊断导出”。
 4. 填写 Beta App Description、反馈邮箱、隐私政策 URL。
 5. 提交 Beta App Review；通过后添加测试员邮箱或启用 Public Link。
-6. 测试员安装 TestFlight，接受邀请，安装 Relay。
+6. 测试员安装 TestFlight，接受邀请，安装 Cairnet。
 
 ### 构建合规
 
@@ -251,19 +253,19 @@ https://github.com/fisheryu3583/relay
 
 - 源码说明：`docs/SourceOffer.md`
 - 上游 attribution：`ATTRIBUTION.md`
-- 修改说明：`RELAY.md`
-- License：`LICENSE`（GPLv3 全文）、`NOTICE`（上游版权声明）
+- 修改说明：`RELAY.md`（文件名保留历史仓库名，内容为 Cairnet 修改）
+- License：`LICENSE`
 
 在 Test Information 或支持页面放入上面的仓库链接。App Store 正式提交前必须确认链接公开可访问，见 `docs/SourceOffer.md`。
 
 ## 8. 本阶段状态
 
-- [x] `1.0.0 (10)` Release archive 已生成
+- [x] `1.0.0 (11)` Release archive 已生成
 - [x] App Store IPA 已导出并验证签名/版本
 - [x] TestFlight 交付文档、App Store 预检清单已准备
 - [x] GPL 对应源码已发布到 `https://github.com/fisheryu3583/relay`
 - [ ] extension 最低系统版本与主 App 对齐（见 3.1；不对齐可能上传被拒）
-- [ ] App Store Connect app record（用户手动创建）
+- [x] App Store Connect app record（`Cairnet VPN`，用户已创建）
 - [ ] API Key 或 Xcode 登录上传（用户手动执行）
 - [ ] TestFlight 内部/外部群组配置（用户手动执行）
 - [ ] 外部 Beta App Review

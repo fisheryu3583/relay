@@ -149,7 +149,7 @@ public enum UAChoice: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .singBox:
-            return "Relay"
+            return "Cairnet"
         case .clash:
             return "Clash"
         case .safari:

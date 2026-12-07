@@ -75,7 +75,7 @@
                     .foregroundStyle(.secondary)
                 Text("还没有订阅")
                     .font(.title3.weight(.semibold))
-                Text("添加一个订阅链接，Relay 会自动导入并选择节点。")
+                Text("添加一个订阅链接，Cairnet 会自动导入并选择节点。")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

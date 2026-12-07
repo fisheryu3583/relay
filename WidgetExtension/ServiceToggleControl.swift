@@ -9,7 +9,7 @@ struct ServiceToggleControl: ControlWidget {
             provider: Provider()
         ) { value in
             ControlWidgetToggle(
-                "Relay",
+                "Cairnet",
                 isOn: value,
                 action: ToggleServiceControlIntent()
             ) { isOn in
@@ -19,7 +19,7 @@ struct ServiceToggleControl: ControlWidget {
             .tint(.init(red: CGFloat(Double(69) / 255), green: CGFloat(Double(90) / 255), blue: CGFloat(Double(100) / 255)))
         }
         .displayName("Toggle")
-        .description("Start or stop Relay service.")
+        .description("Start or stop Cairnet service.")
     }
 }
 
@@ -36,7 +36,7 @@ extension ServiceToggleControl {
 }
 
 struct ToggleServiceControlIntent: SetValueIntent {
-    static var title: LocalizedStringResource = "Toggle Relay"
+    static var title: LocalizedStringResource = "Toggle Cairnet"
 
     @Parameter(title: "Running")
     var value: Bool

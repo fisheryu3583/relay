@@ -669,7 +669,7 @@ public enum SubscriptionManager {
     }
 
     public static var defaultUserAgent: String {
-        "Relay \(LibboxVersion())"
+        "Cairnet \(LibboxVersion())"
     }
 
     private static func writeConfig(_ content: String, path: String) async throws {

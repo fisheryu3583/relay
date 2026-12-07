@@ -934,7 +934,7 @@ private class StatusBarHeaderView: NSView {
     init(environments: ExtensionEnvironments) {
         self.environments = environments
 
-        titleLabel = NSTextField(labelWithString: "Relay")
+        titleLabel = NSTextField(labelWithString: "Cairnet")
         statusSwitch = NSSwitch()
         loadingIndicator = NSProgressIndicator()
 

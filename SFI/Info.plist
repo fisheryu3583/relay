@@ -12,7 +12,7 @@
 			<key>CFBundleTypeIconFile</key>
 			<string>AppIcon.icns</string>
 			<key>CFBundleTypeName</key>
-			<string>Relay Profile</string>
+			<string>Cairnet Profile</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -39,9 +39,10 @@
 			<key>CFBundleURLIconFile</key>
 			<string>AppIcon.icns</string>
 			<key>CFBundleURLName</key>
-			<string>Relay</string>
+			<string>Cairnet</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>cairnet</string>
 				<string>relay</string>
 				<string>sing-box</string>
 			</array>
@@ -58,11 +59,11 @@
 		<array>
 			<dict>
 				<key>NSApplicationServiceIdentifier</key>
-				<string>Relay:profile</string>
+				<string>Cairnet:profile</string>
 			</dict>
 			<dict>
 				<key>NSApplicationServiceIdentifier</key>
-				<string>Relay:report-transfer</string>
+				<string>Cairnet:report-transfer</string>
 			</dict>
 		</array>
 	</dict>
@@ -73,7 +74,7 @@
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Relay</string>
+			<string>Cairnet</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>Any</string>
 		</dict>
@@ -93,7 +94,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Relay Profile</string>
+			<string>Cairnet Profile</string>
 			<key>UTTypeIconFiles</key>
 			<array/>
 			<key>UTTypeIdentifier</key>
@@ -117,7 +118,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Relay Profile</string>
+			<string>Cairnet Profile</string>
 			<key>UTTypeIconFiles</key>
 			<array>
 				<string>AppIcon.icns</string>

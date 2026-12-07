@@ -149,7 +149,7 @@ final class ShareViewModel {
 
     #if os(macOS)
         func openApplication() {
-            NSWorkspace.shared.open(URL(string: "relay://taildrop")!)
+            NSWorkspace.shared.open(URL(string: "cairnet://taildrop")!)
             cancel()
         }
     #endif

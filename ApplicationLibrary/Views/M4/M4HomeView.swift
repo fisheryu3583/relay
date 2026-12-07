@@ -113,7 +113,7 @@
         private var header: some View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Relay")
+                    Text("Cairnet")
                         .font(.system(size: 32, weight: .bold))
                     Text(statusText)
                         .font(.subheadline)

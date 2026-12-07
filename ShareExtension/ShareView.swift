@@ -61,7 +61,7 @@ struct ShareView: View {
                 Text(unavailableMessage)
                     .multilineTextAlignment(.center)
                 #if os(macOS)
-                    Button("Open Relay") {
+                    Button("Open Cairnet") {
                         viewModel.openApplication()
                     }
                 #endif

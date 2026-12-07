@@ -1,18 +1,19 @@
-# Relay modifications
+# Cairnet modifications
 
-Relay is a personal iOS client fork of
+Cairnet is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple).
-This file summarizes the changes in Relay `1.0.0 (10)`, whose source baseline
-is commit `12e6347`.
+This file summarizes the changes in Cairnet `1.0.0 (11)`, whose source baseline
+is commit `3f1d78568903a8daf8a2499589f44faed6106b5d`. The file name and repository name `relay` are
+retained from the project's historical name.
 
 ## License
 
-Relay is distributed under the **GNU General Public License v3.0**. See
+Cairnet is distributed under the **GNU General Public License v3.0**. See
 [`LICENSE`](LICENSE) for the full license text and [`NOTICE`](NOTICE) for the
 upstream copyright notice. Upstream copyright notices remain in their source
 files and repositories.
 
-## What Relay adds
+## What Cairnet adds
 
 - **M0 — build and signing**: restored a buildable/signable iOS target set,
   trimmed unavailable entitlements (iCloud, multicast, and similar), and
@@ -28,6 +29,10 @@ files and repositories.
   sniff routing; TUN inbound with `auto_route`; home external-network
   self-test with domain, IP, and exit-IP probes; diagnostic log export;
   node-selection and subscription refresh fixes.
+- **1.0.0 (11) — Cairnet rebrand**: renamed the product from Relay to
+  Cairnet across the display name, UI copy, extensions, widget, share sheet,
+  file provider, service identifiers, user agent, and About text. The Bundle
+  ID remains `com.fjck375b5k.sfibox`; `CFBundleName` remains `sing-box`.
 
 Detailed change notes are in [`docs/M0.md`](docs/M0.md) through
 [`docs/M4.md`](docs/M4.md). Build and archive instructions are in
@@ -45,7 +50,7 @@ Detailed change notes are in [`docs/M0.md`](docs/M0.md) through
 
 ## Corresponding source
 
-This public repository is the corresponding source for Relay binaries:
+This public repository is the corresponding source for Cairnet binaries:
 
 ```text
 https://github.com/fisheryu3583/relay

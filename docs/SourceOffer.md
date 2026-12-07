@@ -1,12 +1,12 @@
 # GPLv3 source offer
 
-Relay is distributed under the GNU General Public License v3.0 (GPLv3). The
-full license text is in [`LICENSE`](../LICENSE) and the upstream copyright
-notice is in [`NOTICE`](../NOTICE). Upstream attribution and the change summary
-are in [`ATTRIBUTION.md`](../ATTRIBUTION.md) and [`RELAY.md`](../RELAY.md).
+Cairnet is distributed under the GNU General Public License v3.0 (GPLv3). The
+full license text is in [`LICENSE`](../LICENSE); the upstream copyright notice
+is in [`NOTICE`](../NOTICE). Upstream attribution and the change summary are in
+[`ATTRIBUTION.md`](../ATTRIBUTION.md) and `RELAY.md`.
 
 This file describes how the corresponding source is made available to anyone
-who receives a Relay binary (TestFlight, App Store, or a direct IPA).
+who receives a Cairnet binary (TestFlight, App Store, or a direct IPA).
 
 ## Corresponding source repository
 
@@ -16,10 +16,10 @@ The corresponding source is this public repository:
 https://github.com/fisheryu3583/relay
 ```
 
-- Relay version: `1.0.0 (10)`
-- Source baseline commit: `12e6347`
-- The published `main` branch adds the public README, `NOTICE`, `RELAY.md`,
-  and the delivery documents on top of that baseline.
+- Cairnet version: `1.0.0 (11)`
+- Source baseline: the `m4` release commit for `1.0.0 (11)`; the public `main`
+  README records the exact SHA.
+- The repository name `relay` is historical. The product name is Cairnet.
 
 No separate source archive is required: this repository is the source offer.
 If a binary is distributed from another location, link to this repository in
@@ -36,7 +36,7 @@ by GPLv3. Do not force-push or delete the release history.
 - `LICENSE` (full GPLv3 text)
 - `NOTICE` (upstream copyright notice)
 - `ATTRIBUTION.md`
-- `RELAY.md`
+- `RELAY.md` (historical filename; contents describe Cairnet)
 - `docs/SourceOffer.md`
 - `Frameworks/Runestone` as a pinned Git submodule
 
@@ -59,7 +59,7 @@ https://github.com/SagerNet/sing-box/tree/v1.14.8
 
 Build notes, gomobile version, and the Libbox build flow are in
 [`docs/M0.md`](M0.md). If you rebuild Libbox yourself, keep the exact sing-box
-source and any local patches alongside the Relay source.
+source and any local patches alongside the Cairnet source.
 
 The upstream Apple client source is:
 
@@ -89,15 +89,15 @@ prebuilt framework from the same upstream version.
 
 ## What recipients may do
 
-Under GPLv3, recipients of a Relay binary may:
+Under GPLv3, recipients of a Cairnet binary may:
 
 - run the program for any purpose
 - study and modify the source
 - redistribute copies
 - distribute modified versions under GPLv3
 
-Relay does not add restrictions beyond GPLv3 for the GPL-covered code. The
-Relay name and any branding are not granted as trademarks; redistributions
+Cairnet does not add restrictions beyond GPLv3 for the GPL-covered code. The
+Cairnet name and any branding are not granted as trademarks; redistributions
 should make clear which changes they made.
 
 ## No user data in the source offer

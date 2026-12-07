@@ -47,7 +47,7 @@ public struct MacApplication: Scene {
     public var body: some Scene {
         WithPerceptionTracking {
             @Perception.Bindable var updateManager = updateManager
-            Window("Relay", id: "main", content: {
+            Window("Cairnet", id: "main", content: {
                 MainView()
                     .onAppear {
                         Task {
@@ -105,7 +105,7 @@ public struct MacApplication: Scene {
             .commands {
                 if applicationState.showMenuBarExtra {
                     CommandGroup(replacing: .appTermination) {
-                        Button("Quit Relay") {
+                        Button("Quit Cairnet") {
                             hide(closeApp: true)
                         }
                         .keyboardShortcut("q", modifiers: [.command])

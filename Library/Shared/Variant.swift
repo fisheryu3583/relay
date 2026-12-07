@@ -9,7 +9,7 @@ public enum Variant {
     #endif
 
     #if os(iOS)
-        public static let applicationName = "Relay"
+        public static let applicationName = "Cairnet"
     #elseif os(macOS)
         public static let applicationName = "SFM"
     #elseif os(tvOS)

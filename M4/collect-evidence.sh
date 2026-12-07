@@ -3,9 +3,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ARCHIVE="${ARCHIVE:-$ROOT/build/m4/Relay.xcarchive}"
-DEV_IPA="${DEV_IPA:-$ROOT/build/m4/export/development/Relay-development.ipa}"
-STORE_IPA="${STORE_IPA:-$ROOT/build/m4/export/appstore/Relay.ipa}"
+ARCHIVE="${ARCHIVE:-$ROOT/build/m4/Cairnet.xcarchive}"
+DEV_IPA="${DEV_IPA:-$ROOT/build/m4/export/development/Cairnet-development.ipa}"
+STORE_IPA="${STORE_IPA:-$ROOT/build/m4/export/appstore/Cairnet.ipa}"
 OUT="$ROOT/evidence/m4"
 APP="$ARCHIVE/Products/Applications/sing-box.app"
 DEBUG_LOG="${DEBUG_LOG:-/tmp/m4-debug-final.log}"

@@ -343,7 +343,7 @@ public class ExtensionProfile {
         } else {
             tunnelProtocol.providerBundleIdentifier = AppConfiguration.extensionBundleID
         }
-        tunnelProtocol.serverAddress = "Relay"
+        tunnelProtocol.serverAddress = "Cairnet"
         manager.protocolConfiguration = tunnelProtocol
         manager.isEnabled = true
         try await manager.saveToPreferences()

@@ -20,7 +20,7 @@
 	<dict>
 		<key>NSExtensionAttributes</key>
 		<dict>
-			<!-- The iOS share sheet keeps one share activity per app and prefers this extension over Open in Relay. The rule is the predicate ExtensionFoundation compiles from the dictionary rule in Info.plist, except the last clause. -->
+			<!-- The iOS share sheet keeps one share activity per app and prefers this extension over Open in Cairnet. The rule is the predicate ExtensionFoundation compiles from the dictionary rule in Info.plist, except the last clause. -->
 			<key>NSExtensionActivationRule</key>
 			<string>SUBQUERY (
     extensionItems,
