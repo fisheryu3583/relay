@@ -12,6 +12,8 @@ notice is in [`LICENSE`](LICENSE) and the full license text is in
   <https://github.com/fisheryu3583/relay>
 - Build and archive instructions: [`docs/TestFlight.md`](docs/TestFlight.md),
   [`docs/M0.md`](docs/M0.md)
+- `Frameworks/Runestone` is a Git submodule; clone with `--recursive` or run
+  `git submodule update --init --recursive`
 - Modification overview: [`RELAY.md`](RELAY.md)
 - Upstream attribution: [`ATTRIBUTION.md`](ATTRIBUTION.md), [`NOTICE`](NOTICE)
 - Source offer: [`docs/SourceOffer.md`](docs/SourceOffer.md)
