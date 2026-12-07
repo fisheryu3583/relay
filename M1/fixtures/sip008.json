@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": "m1-local-ss",
+      "remarks": "M1-Local-SS",
+      "server": "192.168.124.60",
+      "server_port": 18388,
+      "method": "aes-128-gcm",
+      "password": "m1-test-pass"
+    }
+  ]
+}

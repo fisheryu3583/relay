@@ -1,0 +1,22 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "outbounds": [
+    {
+      "type": "shadowsocks",
+      "tag": "M1-Local-SS",
+      "server": "192.168.124.60",
+      "server_port": 18388,
+      "method": "aes-128-gcm",
+      "password": "m1-test-pass"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "final": "M1-Local-SS"
+  }
+}

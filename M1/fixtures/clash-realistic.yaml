@@ -1,0 +1,47 @@
+# realistic Clash subset fixture
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "SS Inline"
+    type: ss
+    server: 192.168.124.60
+    port: 18388
+    cipher: aes-128-gcm
+    password: "m1-test-pass"
+    udp: true
+  - {name: "VMess Inline", type: vmess, server: 1.2.3.4, port: 443, uuid: 11111111-1111-1111-1111-111111111111, alterId: 0, cipher: auto, tls: true, servername: example.com, network: ws, ws-opts: {path: /ws, headers: {Host: example.com}}}
+  - name: VLESS Reality
+    type: vless
+    server: 1.2.3.4
+    port: 443
+    uuid: 11111111-1111-1111-1111-111111111111
+    tls: true
+    servername: example.com
+    network: grpc
+    grpc-opts:
+      grpc-service-name: svc
+    reality-opts:
+      public-key: Lu-B-DkDrnpxxkop-0mB65Kz-vY9iF5B7Tcpmxm30Xk
+      short-id: 0123abcd
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: [SS Inline, VMess Inline, VLESS Reality]
+  - name: AUTO
+    type: url-test
+    url: http://cp.cloudflare.com/generate_204
+    interval: 300
+    proxies: [VMess Inline, VLESS Reality]
+
+rules:
+  - DOMAIN-SUFFIX,example.com,PROXY
+  - DOMAIN-KEYWORD,github,PROXY
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - DST-PORT,22,DIRECT
+  - MATCH,PROXY

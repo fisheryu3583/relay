@@ -1,0 +1,23 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+  - name: M1-Local-SS
+    type: ss
+    server: 192.168.124.60
+    port: 18388
+    cipher: aes-128-gcm
+    password: m1-test-pass
+    udp: true
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - M1-Local-SS
+rules:
+  - DOMAIN-SUFFIX,example.com,PROXY
+  - DOMAIN-SUFFIX,apple.com,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - MATCH,PROXY

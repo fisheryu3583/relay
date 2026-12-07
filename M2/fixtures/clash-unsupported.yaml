@@ -1,0 +1,16 @@
+port: 7890
+mode: rule
+proxies:
+  - name: M2-Unsupported-Node
+    type: ss
+    server: 192.168.124.60
+    port: 18388
+    cipher: aes-128-gcm
+    password: m1-test-pass
+rules:
+  - PROCESS-NAME,Telegram.exe,PROXY
+  - SRC-PORT,1234,PROXY
+  - GEOIP,US,DIRECT
+  - RULE-SET,missing,DIRECT
+  - DOMAIN-SUFFIX,supported.test,DIRECT
+  - MATCH,PROXY

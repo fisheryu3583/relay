@@ -1,0 +1,17 @@
+{
+  "log": {
+    "level": "debug",
+    "timestamp": true
+  },
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [],
+    "final": "direct",
+    "auto_detect_interface": true
+  }
+}

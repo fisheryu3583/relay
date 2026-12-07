@@ -1,0 +1,33 @@
+port: 7890
+mode: rule
+log-level: info
+
+proxies:
+  - name: M2-Local-SS
+    type: ss
+    server: 192.168.124.60
+    port: 18388
+    cipher: aes-128-gcm
+    password: m1-test-pass
+    udp: true
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - M2-Local-SS
+
+rule-providers:
+  m2-direct:
+    type: http
+    behavior: domain
+    url: http://192.168.124.60:18081/rules/direct.yaml
+    path: ./m2-direct.yaml
+    interval: 86400
+
+rules:
+  - DOMAIN-SUFFIX,direct.localtest.me,DIRECT
+  - DOMAIN-SUFFIX,proxy.localtest.me,PROXY
+  - RULE-SET,m2-direct,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
