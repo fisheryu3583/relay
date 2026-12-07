@@ -26,7 +26,7 @@
                         }
                         .listRowBackground(Color.clear)
                     } else if viewModel.nodes.isEmpty {
-                        Text("暂无节点")
+                        Text("No Nodes")
                             .foregroundStyle(.secondary)
                     } else {
                         Section {
@@ -34,16 +34,16 @@
                                 row(node, selected: viewModel.metadata?.selectedNodeTag == node.tag)
                             }
                         } footer: {
-                            Text("选择后立即生效；如果 VPN 已连接，会自动重新加载。")
+                            Text("Takes effect immediately; if the VPN is connected, it reloads automatically.")
                         }
                     }
                 }
-                .navigationTitle("选择节点")
+                .navigationTitle("Choose Node")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItemGroup(placement: .navigationBarTrailing) {
                         Menu {
-                            Picker("排序", selection: $viewModel.sort) {
+                            Picker("Sort", selection: $viewModel.sort) {
                                 ForEach(SubscriptionNodeSort.allCases, id: \.self) { sort in
                                     Text(sort.title).tag(sort)
                                 }
@@ -176,7 +176,7 @@
                 metadata = try SubscriptionManager.loadMetadata(for: profile)
             } catch {
                 alert = AlertState(
-                    title: String(localized: "加载节点失败"),
+                    title: String(localized: "Failed to Load Nodes"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }
@@ -189,7 +189,7 @@
                 return true
             } catch {
                 alert = AlertState(
-                    title: String(localized: "选择节点失败"),
+                    title: String(localized: "Failed to Select Node"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
                 return false

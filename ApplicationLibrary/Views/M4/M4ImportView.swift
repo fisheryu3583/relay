@@ -16,7 +16,7 @@
         private let onImported: (Profile) async -> Void
 
         public init(
-            primaryTitle: String = String(localized: "导入并连接"),
+            primaryTitle: String = String(localized: "Import and Connect"),
             showsHeader: Bool = true,
             onImported: @escaping (Profile) async -> Void
         ) {
@@ -59,10 +59,10 @@
                     Image(systemName: "link.circle.fill")
                         .font(.system(size: 32, weight: .semibold))
                         .foregroundStyle(.tint)
-                    Text("连接你的订阅")
+                    Text("Connect Your Subscription")
                         .font(.system(size: 28, weight: .bold))
                 }
-                Text("粘贴订阅链接，自动导入并连接。名称、UA 和更新间隔都可以直接用默认值。")
+                Text("Paste a subscription URL to import and connect automatically. You can keep the default name, User-Agent, and update interval.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -98,8 +98,10 @@
                     Button {
                         pasteFromClipboard()
                     } label: {
-                        Label("从剪贴板粘贴", systemImage: "doc.on.clipboard")
+                        Label("Paste from Clipboard", systemImage: "doc.on.clipboard")
                             .font(.subheadline.weight(.medium))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(.tint)
@@ -108,8 +110,10 @@
                     Button {
                         showScanner = true
                     } label: {
-                        Label("扫描二维码", systemImage: "qrcode.viewfinder")
+                        Label("Scan QR Code", systemImage: "qrcode.viewfinder")
                             .font(.subheadline.weight(.medium))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(.tint)
@@ -133,7 +137,7 @@
                                 .controlSize(.small)
                                 .tint(.white)
                         }
-                        Text(viewModel.isImporting ? String(localized: "正在导入并连接…") : primaryTitle)
+                        Text(viewModel.isImporting ? String(localized: "Importing and connecting…") : primaryTitle)
                             .font(.headline)
                     }
                     .frame(maxWidth: .infinity)
@@ -159,10 +163,10 @@
             DisclosureGroup(isExpanded: $viewModel.showAdvanced) {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("名称")
+                        Text("Name")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        TextField("留空自动使用网址或“我的订阅”", text: $viewModel.name)
+                        TextField("Leave empty to use the URL or “My Subscription”", text: $viewModel.name)
                             .textFieldStyle(.roundedBorder)
                             .autocorrectionDisabled()
                             .accessibilityIdentifier("M4SubscriptionName")
@@ -179,28 +183,28 @@
                         }
                         .pickerStyle(.segmented)
                         .accessibilityIdentifier("M4SubscriptionUA")
-                        Text("默认 Shadowrocket；服务器拒绝或解析失败时会自动换用 Clash、Safari 等 UA 重试。")
+                        Text("Defaults to Shadowrocket; if the server rejects it or parsing fails, Cairnet retries with Clash, Safari, and other User-Agents.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
 
-                    Toggle("自动更新", isOn: $viewModel.autoUpdate)
+                    Toggle("Auto Update", isOn: $viewModel.autoUpdate)
                     if viewModel.autoUpdate {
                         HStack {
-                            Text("更新间隔")
+                            Text("Update Interval")
                             Spacer()
                             TextField("60", text: $viewModel.updateInterval)
                                 .keyboardType(.numberPad)
                                 .multilineTextAlignment(.trailing)
                                 .frame(width: 70)
-                            Text("分钟")
+                            Text("Minutes")
                                 .foregroundStyle(.secondary)
                         }
                     }
                 }
                 .padding(.top, 12)
             } label: {
-                Text("高级（名称 / UA / 自动更新）")
+                Text("Advanced (Name / User-Agent / Auto Update)")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
             }
@@ -224,11 +228,11 @@
         private func handleScanResult(_ result: QRScanResult) {
             showScanner = false
             guard let payload = result.string else {
-                viewModel.errorMessage = "这个二维码不是订阅链接。请扫描包含 http(s) 订阅地址的二维码。"
+                viewModel.errorMessage = String(localized: "This QR code is not a subscription link. Scan a QR code that contains an http(s) subscription URL.")
                 return
             }
             guard let url = SubscriptionQRCode.extractSubscriptionURL(from: payload) else {
-                viewModel.errorMessage = "二维码里没有有效的 http(s) 订阅链接。请换一个二维码，或从剪贴板粘贴。"
+                viewModel.errorMessage = String(localized: "This QR code does not contain a valid http(s) subscription URL. Try another QR code or paste from the clipboard.")
                 return
             }
             viewModel.url = url
@@ -289,7 +293,7 @@
                 return trimmed
             }
             guard var host = url.host, !host.isEmpty else {
-                return String(localized: "我的订阅")
+                return String(localized: "My Subscription")
             }
             if host.hasPrefix("www.") {
                 host.removeFirst(4)

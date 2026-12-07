@@ -28,7 +28,7 @@
                         list
                     }
                 }
-                .navigationTitle("订阅")
+                .navigationTitle("Subscriptions")
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
@@ -42,8 +42,8 @@
                 .sheet(isPresented: $showImporter, onDismiss: {
                     Task { await model.reload() }
                 }) {
-                    NavigationSheet(title: String(localized: "添加订阅")) {
-                        M4ImportView(primaryTitle: String(localized: "导入订阅"), showsHeader: false) { profile in
+                    NavigationSheet(title: String(localized: "Add Subscription")) {
+                        M4ImportView(primaryTitle: String(localized: "Import Subscription"), showsHeader: false) { profile in
                             await model.select(profile, environments: environments)
                             showImporter = false
                             selection.wrappedValue = .dashboard
@@ -51,7 +51,7 @@
                     }
                 }
                 .sheet(item: $model.detailProfile) { profile in
-                    NavigationSheet(title: String(localized: "订阅详情")) {
+                    NavigationSheet(title: String(localized: "Subscription Details")) {
                         SubscriptionDetailView(profile: profile)
                             .environmentModel(environments)
                     }
@@ -79,16 +79,16 @@
                 Image(systemName: "link.badge.plus")
                     .font(.system(size: 38))
                     .foregroundStyle(.secondary)
-                Text("还没有订阅")
+                Text("No Subscriptions Yet")
                     .font(.title3.weight(.semibold))
-                Text("添加一个订阅链接，Cairnet 会自动导入并选择节点。")
+                Text("Add a subscription URL and Cairnet will import it and choose a node automatically.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 Button {
                     showImporter = true
                 } label: {
-                    Label("添加订阅", systemImage: "plus")
+                    Label("Add Subscription", systemImage: "plus")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
@@ -115,18 +115,18 @@
                                 Button(role: .destructive) {
                                     Task { await model.delete(profile, environments: environments) }
                                 } label: {
-                                    Label("删除", systemImage: "trash")
+                                    Label("Delete", systemImage: "trash")
                                 }
                                 Button {
                                     Task { await model.update(profile, environments: environments) }
                                 } label: {
-                                    Label("更新", systemImage: "arrow.clockwise")
+                                    Label("Update", systemImage: "arrow.clockwise")
                                 }
                                 .tint(.blue)
                             }
                     }
                 } footer: {
-                    Text("点订阅切换当前使用的线路；左滑可更新或删除。")
+                    Text("Tap a subscription to switch to it; swipe left to update or delete.")
                 }
             }
             .listStyle(.insetGrouped)
@@ -169,23 +169,24 @@
                     Button {
                         qrProfile = profile
                     } label: {
-                        Label("分享 / 二维码", systemImage: "qrcode")
+                        Label("Share / QR Code", systemImage: "qrcode")
                     }
+                    .disabled(profile.remoteURL?.isEmpty != false)
                     Button {
                         model.detailProfile = profile
                     } label: {
-                        Label("订阅详情与节点", systemImage: "list.bullet.rectangle")
+                        Label("Subscription Details and Nodes", systemImage: "list.bullet.rectangle")
                     }
                     Button {
                         Task { await model.update(profile, environments: environments) }
                     } label: {
-                        Label("更新订阅", systemImage: "arrow.clockwise")
+                        Label("Update Subscription", systemImage: "arrow.clockwise")
                     }
                     Divider()
                     Button(role: .destructive) {
                         Task { await model.delete(profile, environments: environments) }
                     } label: {
-                        Label("删除订阅", systemImage: "trash")
+                        Label("Delete Subscription", systemImage: "trash")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -203,16 +204,16 @@
             var parts: [String] = []
             if let traffic = metadata.traffic, !traffic.isEmpty {
                 if traffic.total > 0 {
-                    parts.append("已用 \(LibboxFormatBytes(traffic.used)) / \(LibboxFormatBytes(traffic.total))")
+                    parts.append(String(localized: "Used \(LibboxFormatBytes(traffic.used)) / \(LibboxFormatBytes(traffic.total))"))
                 } else {
-                    parts.append("已用 \(LibboxFormatBytes(traffic.used))")
+                    parts.append(String(localized: "Used \(LibboxFormatBytes(traffic.used))"))
                 }
                 if let expire = traffic.expire {
-                    parts.append("到期 \(expire.formatted(date: .abbreviated, time: .omitted))")
+                    parts.append(String(localized: "Expires \(expire.formatted(date: .abbreviated, time: .omitted))"))
                 }
             }
             if let updated = metadata.updatedAt {
-                parts.append("更新于 \(updated.formatted(date: .abbreviated, time: .shortened))")
+                parts.append(String(localized: "Updated \(updated.formatted(date: .abbreviated, time: .shortened))"))
             }
             return parts.joined(separator: " · ")
         }
@@ -245,7 +246,7 @@
                 metadata = loadedMetadata
             } catch {
                 alert = AlertState(
-                    title: String(localized: "加载订阅失败"),
+                    title: String(localized: "Failed to Load Subscription"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }
@@ -263,7 +264,7 @@
                     try await extensionProfile.reloadService()
                 } catch {
                     alert = AlertState(
-                        title: String(localized: "切换订阅失败"),
+                        title: String(localized: "Failed to Switch Subscription"),
                         message: SubscriptionManager.redact(error.localizedDescription)
                     )
                 }
@@ -282,7 +283,7 @@
                 await reload()
             } catch {
                 alert = AlertState(
-                    title: String(localized: "更新订阅失败"),
+                    title: String(localized: "Failed to Update Subscription"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }
@@ -297,7 +298,7 @@
                 await reload()
             } catch {
                 alert = AlertState(
-                    title: String(localized: "删除订阅失败"),
+                    title: String(localized: "Failed to Delete Subscription"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }

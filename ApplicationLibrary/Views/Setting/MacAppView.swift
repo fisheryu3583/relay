@@ -13,14 +13,20 @@ public struct AppView: View {
         let name: String
     }
 
-    private static var supportedLanguages: [LanguageOption] {
-        var options = [LanguageOption(code: nil, name: String(localized: "System Default"))]
-        options.append(contentsOf: configuredLanguageCodes().map { code in
-            let name = Locale(identifier: code).localizedString(forIdentifier: code) ?? code
-            return LanguageOption(code: code, name: name)
-        })
-        return options
-    }
+    private static let supportedLanguages: [LanguageOption] = [
+        LanguageOption(code: nil, name: String(localized: "System Default")),
+        LanguageOption(code: "en", name: "English"),
+        LanguageOption(code: "zh-Hans", name: "简体中文"),
+        LanguageOption(code: "zh-Hant", name: "繁體中文"),
+        LanguageOption(code: "es", name: "Español"),
+        LanguageOption(code: "pt-BR", name: "Português (Brasil)"),
+        LanguageOption(code: "fr", name: "Français"),
+        LanguageOption(code: "de", name: "Deutsch"),
+        LanguageOption(code: "it", name: "Italiano"),
+        LanguageOption(code: "ru", name: "Русский"),
+        LanguageOption(code: "ar", name: "العربية"),
+        LanguageOption(code: "fa", name: "فارسی"),
+    ]
 
     @State private var isLoading = true
     @State private var selectedLanguage: String?
@@ -59,7 +65,16 @@ public struct AppView: View {
                     }
                 } else {
                     FormView {
-                        #if os(tvOS)
+                        #if os(macOS)
+                            Picker("Language", selection: $selectedLanguage) {
+                                ForEach(Self.supportedLanguages, id: \.code) { language in
+                                    Text(language.name).tag(language.code)
+                                }
+                            }
+                            .onChangeCompat(of: selectedLanguage) { newValue in
+                                updateLanguage(newValue)
+                            }
+                        #else
                             FormNavigationLink {
                                 LanguagePickerView(selection: $selectedLanguage)
                             } label: {
@@ -69,15 +84,6 @@ public struct AppView: View {
                                     Text(selectedLanguageName)
                                         .foregroundStyle(.secondary)
                                 }
-                            }
-                        #else
-                            Picker("Language", selection: $selectedLanguage) {
-                                ForEach(Self.supportedLanguages, id: \.code) { language in
-                                    Text(language.name).tag(language.code)
-                                }
-                            }
-                            .onChangeCompat(of: selectedLanguage) { newValue in
-                                updateLanguage(newValue)
                             }
                         #endif
 
@@ -364,43 +370,49 @@ public struct AppView: View {
         refreshCacheSize()
     }
 
-    #if os(tvOS)
+    private var selectedLanguageName: String {
+        Self.supportedLanguages.first { $0.code == selectedLanguage }?.name
+            ?? String(localized: "System Default")
+    }
 
-        private var selectedLanguageName: String {
-            Self.supportedLanguages.first { $0.code == selectedLanguage }?.name
-                ?? String(localized: "System Default")
-        }
+    private struct LanguagePickerView: View {
+        @Binding var selection: String?
+        @State private var alert: AlertState?
 
-        private struct LanguagePickerView: View {
-            @Binding var selection: String?
-            @State private var alert: AlertState?
-
-            var body: some View {
-                FormView {
+        var body: some View {
+            FormView {
+                Section {
                     ForEach(AppView.supportedLanguages, id: \.code) { language in
                         Button {
                             selection = language.code
                             ApplicationLocale.setSelectedIdentifier(language.code)
                             alert = AlertState(
-                                title: String(localized: "Restart Required"),
-                                message: String(localized: "Language will be changed after restarting the app.")
+                                title: String(localized: "Language Changed"),
+                                message: String(localized: "Quit and reopen Cairnet for the new language to take effect.")
                             )
                         } label: {
                             HStack {
                                 Text(language.name)
                                 Spacer()
-                                Image(systemName: "checkmark")
-                                    .opacity(selection == language.code ? 1 : 0)
+                                if selection == language.code {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(.tint)
+                                }
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
+                } footer: {
+                    #if os(iOS)
+                        Text("You can also change the language in iOS Settings → Cairnet → Language.")
+                    #endif
                 }
-                .alert($alert)
-                .navigationTitle("Language")
             }
+            .alert($alert)
+            .navigationTitle("Language")
         }
-
-    #endif
+    }
 
     private static func currentLanguage() -> String? {
         guard let selectedIdentifier = ApplicationLocale.selectedIdentifier else {
@@ -423,8 +435,8 @@ public struct AppView: View {
         private func updateLanguage(_ language: String?) {
             ApplicationLocale.setSelectedIdentifier(language)
             alert = AlertState(
-                title: String(localized: "Restart Required"),
-                message: String(localized: "Language will be changed after restarting the app.")
+                title: String(localized: "Language Changed"),
+                message: String(localized: "Quit and reopen Cairnet for the new language to take effect.")
             )
         }
 

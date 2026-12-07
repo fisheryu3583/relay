@@ -22,9 +22,9 @@
         var displayText: String {
             switch outcome {
             case let .success(statusCode, latencyMilliseconds):
-                return "通过 · HTTP \(statusCode) · \(latencyMilliseconds) ms"
+                return String(localized: "Passed · HTTP \(statusCode) · \(latencyMilliseconds) ms")
             case let .failure(message):
-                return "失败 · \(message)"
+                return String(localized: "Failed · \(message)")
             }
         }
     }
@@ -40,9 +40,10 @@
 
         var displayText: String {
             if let ip {
-                return "出口 IP：\(ip) · \(latencyMilliseconds) ms"
+                return String(localized: "Exit IP: \(ip) · \(latencyMilliseconds) ms")
             }
-            return "失败 · \(error ?? "未知错误")"
+            let message = error ?? String(localized: "Unknown error")
+            return String(localized: "Failed · \(message)")
         }
     }
 
@@ -55,26 +56,26 @@
         var title: String {
             switch self {
             case .bothSucceeded:
-                return "外网正常"
+                return String(localized: "Internet Access OK")
             case .bothFailed:
-                return "代理路径/路由异常"
+                return String(localized: "Proxy Path / Routing Error")
             case .domainFailedIPWorked:
-                return "DNS 异常"
+                return String(localized: "DNS Error")
             case .domainWorkedIPFailed:
-                return "IP 直连异常"
+                return String(localized: "Direct IP Error")
             }
         }
 
         var detail: String {
             switch self {
             case .bothSucceeded:
-                return "域名和 IP 都通过；如果 App 仍无法访问，可能是目标站点或应用层问题。"
+                return String(localized: "Both the domain and IP tests passed. If apps still cannot connect, the target site or app layer may be the problem.")
             case .bothFailed:
-                return "域名和 IP 都失败；优先检查节点、路由规则和 TUN。"
+                return String(localized: "Both the domain and IP tests failed. Check the node, routing rules, and TUN first.")
             case .domainFailedIPWorked:
-                return "IP 可达但域名失败；优先检查 DNS / DoH。"
+                return String(localized: "IP works but the domain test failed. Check DNS / DoH first.")
             case .domainWorkedIPFailed:
-                return "域名可达但纯 IP 失败；可能是目标限制或路由。"
+                return String(localized: "The domain works but the direct IP test failed. A target restriction or routing issue may be the cause.")
             }
         }
 
@@ -149,12 +150,12 @@
                 let (_, response) = try await URLSession.shared.data(for: request)
                 let latency = max(0, Int(Date().timeIntervalSince(start) * 1000))
                 guard let http = response as? HTTPURLResponse else {
-                    return M4SelfTestProbeResult(target: target, outcome: .failure("非 HTTP 响应"))
+                    return M4SelfTestProbeResult(target: target, outcome: .failure(String(localized: "Non-HTTP response")))
                 }
                 guard (200 ..< 400).contains(http.statusCode) else {
                     return M4SelfTestProbeResult(
                         target: target,
-                        outcome: .failure("HTTP \(http.statusCode)")
+                        outcome: .failure(String(localized: "HTTP \(http.statusCode)"))
                     )
                 }
                 return M4SelfTestProbeResult(
@@ -176,17 +177,17 @@
                 let (data, response) = try await URLSession.shared.data(for: request)
                 let latency = max(0, Int(Date().timeIntervalSince(start) * 1000))
                 guard let http = response as? HTTPURLResponse else {
-                    return M4SelfTestExitIPResult(ip: nil, error: "非 HTTP 响应", latencyMilliseconds: latency)
+                    return M4SelfTestExitIPResult(ip: nil, error: String(localized: "Non-HTTP response"), latencyMilliseconds: latency)
                 }
                 guard (200 ..< 400).contains(http.statusCode) else {
-                    return M4SelfTestExitIPResult(ip: nil, error: "HTTP \(http.statusCode)", latencyMilliseconds: latency)
+                    return M4SelfTestExitIPResult(ip: nil, error: String(localized: "HTTP \(http.statusCode)"), latencyMilliseconds: latency)
                 }
                 let body = String(data: data, encoding: .utf8)?
                     .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
                 guard !body.isEmpty, body.count <= 64,
                       body.range(of: #"^[0-9a-fA-F:.]+$"#, options: .regularExpression) != nil
                 else {
-                    return M4SelfTestExitIPResult(ip: nil, error: "响应不是 IP", latencyMilliseconds: latency)
+                    return M4SelfTestExitIPResult(ip: nil, error: String(localized: "Response is not an IP"), latencyMilliseconds: latency)
                 }
                 return M4SelfTestExitIPResult(ip: body, error: nil, latencyMilliseconds: latency)
             } catch {
@@ -202,18 +203,18 @@
             if let urlError = error as? URLError {
                 switch urlError.code {
                 case .timedOut:
-                    return "超时"
+                    return String(localized: "Timed out")
                 case .cannotFindHost:
-                    return "DNS 解析失败"
+                    return String(localized: "DNS lookup failed")
                 case .cannotConnectToHost:
-                    return "无法连接"
+                    return String(localized: "Cannot connect")
                 case .networkConnectionLost:
-                    return "连接中断"
+                    return String(localized: "Connection interrupted")
                 case .notConnectedToInternet:
-                    return "未联网"
+                    return String(localized: "No internet connection")
                 case .secureConnectionFailed, .serverCertificateUntrusted,
                      .serverCertificateHasBadDate, .serverCertificateNotYetValid:
-                    return "TLS 证书失败"
+                    return String(localized: "TLS certificate failure")
                 default:
                     break
                 }
@@ -221,7 +222,7 @@
             let text = SubscriptionManager.redact(error.localizedDescription)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             if text.isEmpty {
-                return "未知错误"
+                return String(localized: "Unknown error")
             }
             return text.count > 80 ? String(text.prefix(80)) + "…" : text
         }
@@ -300,7 +301,7 @@
                 }
                 diagnosticError = nil
             } catch {
-                diagnosticError = "诊断写入失败：\(SubscriptionManager.redact(error.localizedDescription))"
+                diagnosticError = String(localized: "Failed to write diagnostics: \(SubscriptionManager.redact(error.localizedDescription))")
             }
         }
 
@@ -384,7 +385,7 @@
             if let ip = result.ip {
                 return "  exit-ip: success ip=\(ip) latency_ms=\(result.latencyMilliseconds) target=\(exitIPTarget)"
             }
-            return "  exit-ip: failure error=\(result.error ?? "未知错误") latency_ms=\(result.latencyMilliseconds) target=\(exitIPTarget)"
+            return "  exit-ip: failure error=\(result.error ?? "Unknown error") latency_ms=\(result.latencyMilliseconds) target=\(exitIPTarget)"
         }
     }
 #endif

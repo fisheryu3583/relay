@@ -103,7 +103,7 @@
                     Button {
                         selection.wrappedValue = .subscriptions
                     } label: {
-                        Label("管理订阅", systemImage: "link")
+                        Label("Manage Subscriptions", systemImage: "link")
                             .font(.subheadline.weight(.medium))
                     }
                     .buttonStyle(.plain)
@@ -119,7 +119,7 @@
         private var header: some View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Cairnet")
+                    Text(verbatim: "Cairnet")
                         .font(.system(size: 32, weight: .bold))
                     Text(statusText)
                         .font(.subheadline)
@@ -140,7 +140,7 @@
                         .font(.system(size: 22))
                         .foregroundStyle(.tint)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(model.selectedProfile?.name ?? String(localized: "我的订阅"))
+                        Text(model.selectedProfile?.name ?? String(localized: "My Subscription"))
                             .font(.headline)
                             .lineLimit(1)
                         if let host = model.selectedProfile?.remoteURL.flatMap(URL.init(string:))?.host {
@@ -174,7 +174,7 @@
                     }
                     .buttonStyle(.plain)
                     .disabled(model.selectedProfile?.remoteURL?.isEmpty != false)
-                    .accessibilityLabel("分享订阅二维码")
+                    .accessibilityLabel("Share Subscription QR Code")
                     .accessibilityIdentifier("M4SubscriptionQRCodeButton")
                 }
 
@@ -186,12 +186,12 @@
                             .foregroundStyle(.orange)
                     }
                     if let updated = metadata.updatedAt {
-                        Text("更新于 \(updated.formatted(date: .abbreviated, time: .shortened))")
+                        Text("Updated \(updated.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                 } else {
-                    Text("正在读取订阅信息…")
+                    Text("Reading subscription information…")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -205,11 +205,11 @@
             let plugin = metadata.skippedPluginNodeCount ?? 0
             switch (info > 0, plugin > 0) {
             case (true, true):
-                return "已跳过 \(info) 个说明节点、\(plugin) 个需要 obfs 插件的节点"
+                return String(localized: "Skipped \(info) informational nodes and \(plugin) nodes that require obfs plugins")
             case (true, false):
-                return "已跳过 \(info) 个说明节点"
+                return String(localized: "Skipped \(info) informational nodes")
             case (false, true):
-                return "已跳过 \(plugin) 个需要 obfs 插件的节点"
+                return String(localized: "Skipped \(plugin) nodes that require obfs plugins")
             case (false, false):
                 return nil
             }
@@ -220,12 +220,12 @@
             if let traffic = metadata.traffic, !traffic.isEmpty {
                 HStack(spacing: 16) {
                     if traffic.total > 0 {
-                        Text("已用 \(LibboxFormatBytes(traffic.used)) / \(LibboxFormatBytes(traffic.total))")
+                        Text("Used \(LibboxFormatBytes(traffic.used)) / \(LibboxFormatBytes(traffic.total))")
                     } else {
-                        Text("已用 \(LibboxFormatBytes(traffic.used))")
+                        Text("Used \(LibboxFormatBytes(traffic.used))")
                     }
                     if let expire = traffic.expire {
-                        Text("到期 \(expire.formatted(date: .abbreviated, time: .omitted))")
+                        Text("Expires \(expire.formatted(date: .abbreviated, time: .omitted))")
                     }
                 }
                 .font(.caption)
@@ -242,10 +242,10 @@
                         .font(.system(size: 20))
                         .foregroundStyle(.tint)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("当前节点")
+                        Text("Current Node")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        Text(model.selectedNode?.name ?? String(localized: "选择节点"))
+                        Text(model.selectedNode?.name ?? String(localized: "Choose Node"))
                             .font(.headline)
                             .foregroundStyle(.primary)
                             .lineLimit(1)
@@ -257,7 +257,7 @@
                         }
                     }
                     Spacer()
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
@@ -272,7 +272,7 @@
                 Task { await model.reload(environments: environments, force: true) }
             }) {
                 if let profile = model.selectedProfile {
-                    NavigationSheet(title: String(localized: "选择节点")) {
+                    NavigationSheet(title: String(localized: "Choose Node")) {
                         M4NodePickerView(profile: profile)
                     }
                 }
@@ -294,7 +294,7 @@
                     } else {
                         Image(systemName: connected ? "stop.fill" : "play.fill")
                     }
-                    Text(connected ? String(localized: "断开连接") : (busy ? String(localized: "正在连接…") : String(localized: "连接")))
+                    Text(connected ? String(localized: "Disconnect") : (busy ? String(localized: "Connecting…") : String(localized: "Connect")))
                         .font(.headline)
                 }
                 .frame(maxWidth: .infinity)
@@ -318,7 +318,7 @@
         private var selfTestCard: some View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("外网自检")
+                    Text("Network Self-Test")
                         .font(.headline)
                     Spacer()
                     Button {
@@ -344,11 +344,11 @@
                 }
 
                 if selfTest.isRunning {
-                    Text("正在检测域名、IP 和出口…")
+                    Text("Testing domain, IP, and exit…")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else if let domain = selfTest.domainResult, let ip = selfTest.ipResult {
-                    selfTestRow(label: "域名", result: domain)
+                    selfTestRow(label: "Domain Name", result: domain)
                     selfTestRow(label: "IP", result: ip)
                     if let exitIP = selfTest.exitIPResult {
                         selfTestExitIPRow(result: exitIP)
@@ -365,13 +365,13 @@
                         }
                     }
                 } else {
-                    Text(isConnected ? "点刷新开始自检" : "连接后自动检测")
+                    Text(isConnected ? String(localized: "Tap refresh to start the test") : String(localized: "Runs automatically after connecting"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
 
                 if selfTest.lastRun != nil {
-                    Text("诊断：\(selfTest.diagnosticPath)")
+                    Text("Diagnostics: \(selfTest.diagnosticPath)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -402,7 +402,7 @@
 
         private func selfTestExitIPRow(result: M4SelfTestExitIPResult) -> some View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("出口")
+                Text("Exit")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .frame(width: 34, alignment: .leading)
@@ -421,21 +421,21 @@
 
         private var statusText: String {
             guard let status = environments.extensionProfile?.status else {
-                return String(localized: "未连接")
+                return String(localized: "Not Connected")
             }
             switch status {
             case .connected:
-                return String(localized: "已连接")
+                return String(localized: "Connected")
             case .connecting:
-                return String(localized: "正在连接…")
+                return String(localized: "Connecting…")
             case .reasserting:
-                return String(localized: "正在恢复连接…")
+                return String(localized: "Restoring connection…")
             case .disconnecting:
-                return String(localized: "正在断开…")
+                return String(localized: "Disconnecting…")
             case .invalid:
-                return String(localized: "未安装 VPN 配置")
+                return String(localized: "VPN Configuration Not Installed")
             default:
-                return String(localized: "未连接")
+                return String(localized: "Not Connected")
             }
         }
 
@@ -498,7 +498,7 @@
                 }
             } catch {
                 alert = AlertState(
-                    title: String(localized: "加载订阅失败"),
+                    title: String(localized: "Failed to Load Subscription"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }
@@ -519,7 +519,7 @@
                     try await profile.stop()
                 } catch {
                     alert = AlertState(
-                        title: String(localized: "断开失败"),
+                        title: String(localized: "Disconnect Failed"),
                         message: SubscriptionManager.redact(error.localizedDescription)
                     )
                 }
@@ -549,7 +549,7 @@
             } catch {
                 M4Debug.log("startTunnel failed: \(error)")
                 alert = AlertState(
-                    title: String(localized: "连接失败"),
+                    title: String(localized: "Connection Failed"),
                     message: M4ErrorText.connectionMessage(error)
                 )
             }
@@ -570,7 +570,7 @@
                 await reload(environments: environments)
             } catch {
                 alert = AlertState(
-                    title: String(localized: "更新订阅失败"),
+                    title: String(localized: "Failed to Update Subscription"),
                     message: SubscriptionManager.redact(error.localizedDescription)
                 )
             }
@@ -599,7 +599,7 @@
                 return profile
             }
             throw NSError(domain: "M4Connection", code: -1, userInfo: [
-                NSLocalizedDescriptionKey: String(localized: "无法安装 VPN 配置，请重启 App 后重试。"),
+                NSLocalizedDescriptionKey: String(localized: "Could not install the VPN configuration. Restart the app and try again."),
             ])
         }
 
@@ -627,7 +627,7 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
-                Text("路由模式")
+                Text("Routing Mode")
                     .font(.headline)
                 HStack(spacing: 0) {
                     ForEach(RouteMode.allCases) { item in
@@ -683,7 +683,7 @@
                     environments.profileUpdate.send()
                 } catch {
                     alert = AlertState(
-                        title: String(localized: "应用路由模式失败"),
+                        title: String(localized: "Failed to Apply Routing Mode"),
                         message: SubscriptionManager.redact(error.localizedDescription)
                     )
                 }

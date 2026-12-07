@@ -2,8 +2,8 @@
 
 Cairnet is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple).
-This file summarizes the changes in Cairnet `1.0.0 (15)`, whose source baseline
-is commit `91079e15df3edb02a76ee265c9f08995a7a69154`. The file name and repository name `relay` are
+This file summarizes the changes in Cairnet `1.0.0 (16)`, whose source baseline
+is commit `bbe5e40e2e06f72507dff2fe291af7b912d33a8c`. The file name and repository name `relay` are
 retained from the project's historical name.
 
 ## License
@@ -42,6 +42,12 @@ files and repositories.
   (CoreImage, correction level M, white background), copy/system share, a
   camera scanner on the import page, `cairnet://`/`relay://`/`sing-box://`
   URL extraction, and camera permission localization.
+- **1.0.0 (16) — language switching**: added a Settings language picker with
+  Follow System plus English, Simplified/Traditional Chinese, Spanish,
+  Brazilian Portuguese, French, German, Italian, Russian, Arabic, and Persian;
+  the choice is stored in `AppleLanguages`. Localized 705 keys across 10
+  translated languages, including the 1.0.0 (15) QR/scan copy, with RTL-safe
+  layouts and a localized camera permission string.
 
 Detailed change notes are in [`docs/M0.md`](docs/M0.md) through
 [`docs/M4.md`](docs/M4.md). Build and archive instructions are in

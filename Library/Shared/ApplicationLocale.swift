@@ -33,16 +33,21 @@ public enum ApplicationLocale {
     }
 
     public static func setSelectedIdentifier(_ identifier: String?) {
+        let defaults = UserDefaults.standard
         guard let identifier = identifier?.trimmingCharacters(in: .whitespacesAndNewlines),
               !identifier.isEmpty
         else {
-            UserDefaults.standard.removeObject(forKey: appleLanguagesKey)
+            defaults.removeObject(forKey: appleLanguagesKey)
+            // Make sure the override is gone before the user quits the app.
+            defaults.synchronize()
             return
         }
-        UserDefaults.standard.set(
+        defaults.set(
             [Locale.canonicalLanguageIdentifier(from: identifier)],
             forKey: appleLanguagesKey
         )
+        // The new language only takes effect after a restart; persist it now.
+        defaults.synchronize()
     }
 
     public static func apply(_ identifier: String? = nil) throws {

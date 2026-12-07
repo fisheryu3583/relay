@@ -21,6 +21,54 @@
             "state" : "translated",
             "value" : "用於掃描訂閱二維碼。相機畫面只用於識別二維碼，不會儲存照片。"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso a la cámara se utiliza para escanear códigos QR de suscripción. La transmisión de la cámara solo se utiliza para detectar el código QR y no se guarda."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso à câmera é usado para digitalizar códigos QR de assinatura. O feed da câmera é usado apenas para detectar o código QR e não é salvo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accès à la caméra est utilisé pour scanner les codes QR d'abonnement. Le flux de la caméra sert uniquement à détecter le code QR et n'est pas enregistré."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kamerazugriff wird zum Scannen von Abonnement-QR-Codes verwendet. Der Kamera-Feed dient nur zur Erkennung des QR-Codes und wird nicht gespeichert."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accesso alla fotocamera viene utilizzato per scansionare i codici QR dell'abbonamento. Il feed della fotocamera viene utilizzato solo per rilevare il codice QR e non viene salvato."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُستخدم الوصول إلى الكاميرا لمسح رموز QR الخاصة بالاشتراك. لا يُستخدم بث الكاميرا إلا لاكتشاف رمز QR، ولا يتم حفظه."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к камере используется для сканирования QR-кодов подписки. Видео с камеры используется только для обнаружения QR-кода и не сохраняется."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دسترسی به دوربین برای اسکن کدهای QR اشتراک استفاده می‌شود. تصویر دوربین فقط برای تشخیص کد QR استفاده می‌شود و ذخیره نمی‌شود."
+          }
         }
       }
     }

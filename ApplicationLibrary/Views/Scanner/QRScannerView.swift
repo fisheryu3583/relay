@@ -218,7 +218,7 @@
                         .foregroundStyle(.white)
                 }
 
-                Text("QRS")
+                Text(verbatim: "QRS")
                     .font(.system(size: 32, weight: .bold))
                     .foregroundStyle(.white)
                     .offset(y: -size / 2 - 40)

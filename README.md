@@ -6,11 +6,11 @@ built on the **sing-box** core. It is licensed under **GPL-3.0**; the full
 license text is in [`LICENSE`](LICENSE) and the upstream copyright notice is in
 [`NOTICE`](NOTICE).
 
-- App version: `1.0.0 (15)`
+- App version: `1.0.0 (16)`
 - App Store / TestFlight app record: `Cairnet VPN`
 - Phone home-screen display name: `Cairnet`
-- Source baseline: commit `91079e15df3edb02a76ee265c9f08995a7a69154`
-- This repository is the corresponding source for Cairnet `1.0.0 (15)`:
+- Source baseline: commit `bbe5e40e2e06f72507dff2fe291af7b912d33a8c`
+- This repository is the corresponding source for Cairnet `1.0.0 (16)`:
   <https://github.com/fisheryu3583/relay>
 - Build and archive instructions: [`docs/TestFlight.md`](docs/TestFlight.md),
   [`docs/M0.md`](docs/M0.md)
@@ -26,9 +26,9 @@ to Cairnet in `1.0.0 (11)`; the Bundle ID remains
 `com.fjck375b5k.sfibox`.
 
 Cairnet adds a one-URL import and connect flow, subscription/node management,
-subscription QR sharing and camera scanning, Shadowrocket-style route modes,
-DNS/TUN handling, an external-network self-test, and App Store-facing settings
-on top of the upstream client. The
+subscription QR sharing and camera scanning, 11-language switching with RTL,
+Shadowrocket-style route modes, DNS/TUN handling, an external-network
+self-test, and App Store-facing settings on top of the upstream client. The
 app does not ship subscription URLs, node credentials, or user data; users
 configure their own subscriptions. The repository contains no build products,
 device identifiers, or real subscription data.

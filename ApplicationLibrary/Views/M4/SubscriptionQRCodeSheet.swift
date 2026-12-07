@@ -27,11 +27,11 @@
                     }
                     .padding(20)
                 }
-                .navigationTitle("分享订阅")
+                .navigationTitle("Share Subscription")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("完成") { dismiss() }
+                        Button("Done") { dismiss() }
                     }
                 }
             }
@@ -53,7 +53,7 @@
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: 280, maxHeight: 280)
-                        .accessibilityLabel("订阅二维码")
+                        .accessibilityLabel("Subscription QR Code")
                 } else {
                     Image(systemName: "qrcode")
                         .font(.system(size: 90))
@@ -93,7 +93,7 @@
                 Button {
                     copyURL()
                 } label: {
-                    Label(copied ? "已复制" : "复制链接", systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
+                    Label(copied ? String(localized: "Copied") : String(localized: "Copy Link"), systemImage: copied ? "checkmark.circle.fill" : "doc.on.doc")
                         .font(.subheadline.weight(.medium))
                         .frame(maxWidth: .infinity)
                         .frame(height: 44)
@@ -108,7 +108,7 @@
 
                 if let url = URL(string: remoteURL) {
                     ShareLink(item: url) {
-                        Label("系统分享", systemImage: "square.and.arrow.up")
+                        Label("Share", systemImage: "square.and.arrow.up")
                             .font(.subheadline.weight(.medium))
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
@@ -129,7 +129,7 @@
                 Image(systemName: "exclamationmark.shield.fill")
                     .foregroundStyle(.orange)
                     .padding(.top, 1)
-                Text("二维码包含订阅凭据，谁拿到都能使用，请勿公开分享。")
+                Text("The QR code contains subscription credentials. Anyone who has it can use them, so do not share it publicly.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

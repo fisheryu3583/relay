@@ -67,7 +67,7 @@ public extension NavigationPage {
         switch self {
         case .dashboard:
             #if os(iOS)
-                return String(localized: "首页")
+                return String(localized: "Home")
             #else
                 return String(localized: "Dashboard")
             #endif
@@ -78,7 +78,7 @@ public extension NavigationPage {
                 return String(localized: "Connections")
         #endif
         case .subscriptions:
-            return String(localized: "订阅")
+            return String(localized: "Subscriptions")
         case .logs:
             return String(localized: "Logs")
         case .tools:

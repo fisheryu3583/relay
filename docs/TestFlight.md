@@ -3,14 +3,14 @@
 - App Store / TestFlight 名称：`Cairnet VPN`
 - 手机桌面显示名（`CFBundleDisplayName`）：`Cairnet`
 - Bundle ID：`com.fjck375b5k.sfibox`
-- 版本：`1.0.0 (15)`
+- 版本：`1.0.0 (16)`
 - Team：`FJCK375B5K`
 - 最低系统：主 App 与全部 extension 统一为 iOS 16.0
 - 当前 archive：`build/m4/Cairnet.xcarchive`
 - 当前 App Store IPA：`build/m4/export/appstore/Cairnet.ipa`
-- App Store IPA SHA-256：`13c1931a5f0df75f65b49f0e0d15afa6ad165ed7ea36d587653429802afb5142`
+- App Store IPA SHA-256：`1f9b83ed636cf8459ad021ccb1cfe0137625d0607edd886d32fdebbd31cf11bf`
 
-当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。`1.0.0 (15)` 包含订阅二维码分享/扫码，并保留 ASC 90362/90360 修复；development IPA 已安装/启动到 Duo 和 iPhone 13 Pro Max，`devicectl` 确认 `Cairnet 1.0.0 (15)`（见 `evidence/m4/subscription-qr/install-both.txt`）。本文只记录交付步骤和命令模板。
+当前状态：App Store Connect app record 已创建（`Cairnet VPN`）；archive 和 App Store IPA 已生成并签名；**尚未上传**。`1.0.0 (16)` 包含语言切换（11 种语言）和订阅二维码分享/扫码，并保留 ASC 90362/90360 修复；development IPA 已安装/启动到 Duo 和 iPhone 13 Pro Max，`devicectl` 确认 `Cairnet 1.0.0 (16)`（见 `evidence/m4/language-switch/install-both.txt`）。本文只记录交付步骤和命令模板。
 
 ## 1. 版本与签名确认
 
@@ -29,7 +29,7 @@ codesign -dvvv "$APP"
 
 - `CFBundleDisplayName = Cairnet`（短名，手机桌面显示）
 - `CFBundleShortVersionString = 1.0.0`
-- `CFBundleVersion = 15`
+- `CFBundleVersion = 16`
 - `CFBundleIdentifier = com.fjck375b5k.sfibox`
 - archive 使用开发签名是正常的；导出 App Store IPA 时会重新签成 `Apple Distribution`。
 
@@ -47,11 +47,11 @@ codesign -d --entitlements :- build/m4/export/appstore/Cairnet.ipa
 - `beta-reports-active = true`
 - `get-task-allow = false`
 - `application-identifier = FJCK375B5K.com.fjck375b5k.sfibox`
-- 主 App 与全部 extension 的版本都是 `1.0.0 (15)`
+- 主 App 与全部 extension 的版本都是 `1.0.0 (16)`
 
 ## 2. App Store Connect app record
 
-上传前必须已经在 App Store Connect 创建 app record。当前**尚未创建**。
+上传前必须已经在 App Store Connect 创建 app record。当前已创建：`Cairnet VPN`。
 
 建议字段：
 
@@ -91,7 +91,7 @@ Share 扩展的 `NSExtensionActivationRule = FALSEPREDICATE`。
 中间版本尝试删除整个 `NSExtensionAttributes`，又触发 ASC 90360：这个 key
 本身是 Action extension 必需的。
 
-`1.0.0 (15)` 采用最终方案：把 `ActionExtension` 从主 App 的
+`1.0.0 (14)` 采用最终方案：把 `ActionExtension` 从主 App 的
 `Embed Foundation Extensions` 和依赖中移除。`ActionExtension` target 仍保留
 在工程里，但不再嵌入 App；它原本的 `FALSEPREDICATE` 就表示永远不显示，实际
 分享入口由 `ShareExtension` 承担。
@@ -130,9 +130,9 @@ Widget 的 `ServiceToggleControl` 是 iOS 18 的 Control Widget，已加
 ### 方式 A：Xcode Organizer（推荐手动操作）
 
 1. Xcode → Window → Organizer → Archives。
-2. 选择 `Cairnet` 的 `1.0.0 (15)` archive（`build/m4/Cairnet.xcarchive`）。
+2. 选择 `Cairnet` 的 `1.0.0 (16)` archive（`build/m4/Cairnet.xcarchive`）。
 3. Distribute App → App Store Connect → Upload。
-4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (15)`。
+4. Team 选择 `FJCK375B5K`，确认版本 `1.0.0 (16)`。
 5. 保持 `Manage Version and Build Number` 关闭，确认上传符号。
 6. Upload；等待 App Store Connect 处理完成（通常几分钟到几十分钟）。
 
@@ -197,7 +197,7 @@ Apple 的限额可能调整，操作前以 App Store Connect 当前页面为准�
 1. App Store Connect → Apps → Cairnet VPN → TestFlight。
 2. Internal Testing → 新建群组，例如 `Friends`。
 3. 添加团队成员为测试员；确认他们有 App Store Connect 访问权限。
-4. 选择构建 `1.0.0 (15)`，分配給群组。
+4. 选择构建 `1.0.0 (16)`，分配給群组。
 5. 填写 Test Information：
    - Beta App Description：一句话说明 Cairnet 是订阅代理客户端。
    - Feedback Email：你的测试反馈邮箱。
@@ -209,8 +209,8 @@ Apple 的限额可能调整，操作前以 App Store Connect 当前页面为准�
 ### 外部群组
 
 1. TestFlight → External Testing → 新建群组，例如 `Friends External`。
-2. 分配构建 `1.0.0 (15)`。
-3. 填写 “What to Test”：例如“导入订阅 URL、连接、节点切换、外网自检、诊断导出”。
+2. 分配构建 `1.0.0 (16)`。
+3. 填写 “What to Test”：例如“导入订阅 URL、连接、节点切换、外网自检、订阅二维码、语言切换（含 RTL）、诊断导出”。
 4. 填写 Beta App Description、反馈邮箱、隐私政策 URL。
 5. 提交 Beta App Review；通过后添加测试员邮箱或启用 Public Link。
 6. 测试员安装 TestFlight，接受邀请，安装 Cairnet。
@@ -282,14 +282,15 @@ https://github.com/fisheryu3583/relay
 
 ## 8. 本阶段状态
 
-- [x] `1.0.0 (15)` Release archive 已生成
+- [x] `1.0.0 (16)` Release archive 已生成
 - [x] 订阅二维码分享/扫描已加入（CoreImage 生成 + AVFoundation 扫码）
+- [x] 语言切换已加入（11 种语言，`AppleLanguages` 持久化）
 - [x] App Store IPA 已导出并验证签名/版本
 - [x] TestFlight 交付文档、App Store 预检清单已准备
 - [x] GPL 对应源码已发布到 `https://github.com/fisheryu3583/relay`
 - [x] ASC 90362/90360 修复：ActionExtension 从 App bundle 移除；archive/IPA 只剩 5 个扩展
 - [x] 主 App 与全部 extension 最低系统统一为 iOS 16.0
-- [x] development profile 覆盖 Duo 和 iPhone 13 Pro Max；15 已装到两台设备
+- [x] development profile 覆盖 Duo 和 iPhone 13 Pro Max；16 已装到两台设备
 - [x] App Store Connect app record（`Cairnet VPN`，用户已创建）
 - [ ] API Key 或 Xcode 登录上传（用户手动执行）
 - [ ] TestFlight 内部/外部群组配置（用户手动执行）
