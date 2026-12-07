@@ -124,8 +124,8 @@ Widget 的 `ServiceToggleControl` 是 iOS 18 的 Control Widget，已加
 代价是不再支持 iOS 15，保留 iOS 16/17 的主 App 和其他扩展。
 
 本地 Xcode archive/export 不会做 ASC 的 activation-rule 校验；本版本用
-`plutil`、archive/IPA 检查确认 ActionExtension 已无该 key。正式 `altool`
-校验由发布 session 执行。
+`plutil`、archive/IPA 检查确认 archive/IPA 中不存在 `ActionExtension.appex`，
+只剩 5 个扩展。正式 `altool` 校验由发布 session 执行。
 
 ### 方式 A：Xcode Organizer（推荐手动操作）
 
