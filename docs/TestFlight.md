@@ -252,7 +252,7 @@ https://github.com/fisheryu3583/relay
 - 源码说明：`docs/SourceOffer.md`
 - 上游 attribution：`ATTRIBUTION.md`
 - 修改说明：`RELAY.md`
-- License：`LICENSE`
+- License：`LICENSE`（上游声明）、`COPYING`（GPLv3 全文）
 
 在 Test Information 或支持页面放入上面的仓库链接。App Store 正式提交前必须确认链接公开可访问，见 `docs/SourceOffer.md`。
 

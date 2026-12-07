@@ -2,8 +2,9 @@
 
 Relay is a personal iOS client fork of
 [SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple),
-built on the **sing-box** core. It is licensed under **GPL-3.0**; the full
-license text is in [`LICENSE`](LICENSE).
+built on the **sing-box** core. It is licensed under **GPL-3.0**; the upstream
+notice is in [`LICENSE`](LICENSE) and the full license text is in
+[`COPYING`](COPYING).
 
 - App version: `1.0.0 (10)`
 - Source baseline: commit `12e6347`

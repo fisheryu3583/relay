@@ -30,8 +30,8 @@ This program is distributed in the hope that it will be useful, but WITHOUT
 ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
 FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-The full GPLv3 text is in LICENSE. Attribution and a summary of Relay changes
-are in ATTRIBUTION.md and RELAY.md.
+The full GPLv3 text is in COPYING; the upstream notice is in LICENSE.
+Attribution and a summary of Relay changes are in ATTRIBUTION.md and RELAY.md.
 
 Corresponding source for Relay 1.0.0 (10):
 https://github.com/fisheryu3583/relay

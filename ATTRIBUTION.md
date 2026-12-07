@@ -19,8 +19,9 @@ Relay is a modified GPLv3 derivative of **sing-box-for-apple** and uses the
   - Submodule commit: `baeb3cb`
   - License: see the Runestone repository and the bundled license notices
 
-The full GPLv3 text is in [`LICENSE`](LICENSE). Copyright notices of the
-upstream projects remain in their source files and repositories.
+The upstream notice is in [`LICENSE`](LICENSE) and the full GPLv3 text is in
+[`COPYING`](COPYING). Copyright notices of the upstream projects remain in
+their source files and repositories.
 
 ## Modifications in this fork
 
